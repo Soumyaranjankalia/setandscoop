@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Set & Scoop">
+    <title>Set & Scoop — Coaching Portal</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-page: #f6f8f7;
+        --bg-hero: linear-gradient(180deg, #e2f5ec 0%, #f6f8f7 100%);
+        --bg-card: #ffffff;
+        --bg-subtle: #f1f5f3;
+        --bg-input: #f8faf9;
+        --border-color: #dce6e1;
+        --text-main: #131c18;
+        --text-muted: #5d6e66;
+        --accent: #059669;
+        --accent-hover: #047857;
+        --accent-soft: #ecfdf5;
+        --shadow-card: 0 10px 28px rgba(19, 28, 24, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+        --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      body.dark {
+        --bg-page: #0f1412;
+        --bg-hero: linear-gradient(180deg, #132920 0%, #0f1412 100%);
+        --bg-card: #171f1c;
+        --bg-subtle: #1f2925;
+        --bg-input: #202b26;
+        --border-color: #2b3832;
+        --text-main: #f0f5f2;
+        --text-muted: #94a69e;
+        --accent: #10b981;
+        --accent-hover: #34d399;
+        --accent-soft: #112e24;
+        --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        min-height: 100vh;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .topbar {
+        display: flex; justify-content: space-between; align-items: center;
+        max-width: 1060px; margin: 0 auto; padding: 18px 24px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+      .brand-icon {
+        width: 36px; height: 36px; background: var(--accent); border-radius: 10px;
+        display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+      }
+      .brand-name { font-weight: 800; font-size: 19px; color: var(--accent); letter-spacing: -0.4px; }
+      .theme-btn {
+        background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
+        padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px;
+        font-weight: 600; cursor: pointer; box-shadow: var(--shadow-pill);
+      }
+
+      .hero-wrap {
+        background: var(--bg-hero); border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px 36px; text-align: center;
+      }
+      .hero-title { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 5px; }
+      .hero-sub { font-size: 13.5px; color: var(--text-muted); }
+
+      .main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+
+      .sub-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+      .back-btn {
+        background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
+        padding: 9px 16px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      }
+      .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .cta-btn {
+        background: var(--accent); color: #fff; border: none; padding: 11px 22px;
+        border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+        cursor: pointer; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      }
+      .cta-btn:hover { background: var(--accent-hover); }
+
+      .period-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .seg-control { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 999px; padding: 3px; box-shadow: var(--shadow-pill); }
+      .seg-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+      .seg-btn.active { background: var(--accent); color: #fff; }
+
+      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+      .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; box-shadow: var(--shadow-card); }
+      .stat-box small { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+      .stat-box h3 { font-size: 20px; font-weight: 800; margin-top: 6px; }
+      .c-green { color: var(--accent); }
+      .c-blue { color: #2563eb; }
+      .c-amber { color: #d97706; }
+      .c-red { color: #dc2626; }
+
+      .search-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 14px; }
+      @media (max-width: 640px) { .search-row { grid-template-columns: 1fr; } }
+
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+      .pill { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-color); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+      .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+      /* CLIENT CARD */
+      .client-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow-card);
+        position: relative;
+        overflow: hidden;
+      }
+      .client-card::before {
+        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent);
+      }
+      .b-urgent::before { background: #dc2626; }
+      .b-soon::before { background: #f59e0b; }
+
+      .cc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+      .cc-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .cc-name { font-size: 18px; font-weight: 800; }
+      .tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; }
+      .tag-gym { background: #eff6ff; color: #1d4ed8; }
+      .tag-own { background: var(--accent-soft); color: var(--accent); }
+      body.dark .tag-gym { background: #172554; color: #93c5fd; }
+      .tag-goal { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color); }
+      .tag-injury { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+      body.dark .tag-injury { background: #2f1515; color: #fca5a5; border-color: #7f1d1d; }
+
+      .cc-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        background: var(--bg-subtle); border: 1px solid var(--border-color);
+        border-radius: 12px; padding: 12px 14px; margin-top: 14px;
+      }
+      @media (max-width: 680px) { .cc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+      .cc-cell small { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+      .cc-cell .val { font-size: 14px; font-weight: 800; }
+
+      .prog-bar-wrap { height: 6px; background: var(--border-color); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+      .prog-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s; }
+      .prog-bar-fill.warn { background: #f59e0b; }
+      .prog-bar-fill.urgent { background: #dc2626; }
+
+      .alert-banner {
+        margin-top: 12px; padding: 8px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      }
+      .alert-urgent { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+      body.dark .alert-urgent { background: #2f1515; color: #fca5a5; border-color: #7f1d1d; }
+      .alert-soon { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+      body.dark .alert-soon { background: #2e210d; color: #fcd34d; border-color: #78350f; }
+
+      .card-actions {
+        margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      }
+      .act-btn {
+        padding: 8px 13px; border-radius: 9px; border: none; font-family: inherit;
+        font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      }
+      .act-session { background: var(--accent); color: #fff; }
+      .act-renew { background: #dc2626; color: #fff; }
+      .act-wa { background: #dcfce7; color: #15803d; }
+      body.dark .act-wa { background: #14532d; color: #86efac; }
+      .act-plan { background: #eff6ff; color: #1d4ed8; }
+      body.dark .act-plan { background: #172554; color: #93c5fd; }
+
+      .icon-group { margin-left: auto; display: flex; gap: 6px; }
+      .act-icon {
+        padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-color);
+        background: var(--bg-subtle); color: var(--text-muted); font-family: inherit;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .act-icon.del:hover { color: #dc2626; border-color: #fecaca; }
+
+      .panel {
+        background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px;
+        padding: 26px; box-shadow: var(--shadow-card); max-width: 740px; margin: 0 auto;
+      }
+      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-top: 16px; }
+      label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+      input, select, textarea {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--border-color);
+        background: var(--bg-input); color: var(--text-main); border-radius: 10px;
+        font-family: inherit; font-size: 15px; outline: none;
+      }
+      input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+      .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; overflow-y: auto; }
+      .modal-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 24px; width: 100%; max-width: 500px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); max-height: 90vh; overflow-y: auto; }
+      .ci-row { padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; display: flex; justify-content: space-between; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="hero-wrap">
+      <div class="topbar">
+        <div class="brand" onclick="switchView('dashboard')">
+          <div class="brand-icon">🏋️</div>
+          <span class="brand-name">Set & Scoop</span>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      </div>
+      <h1 class="hero-title">Personal Training & Nutrition Command Center</h1>
+      <p class="hero-sub">Coach Soumya Ranjan Kalia • 20-Session / 30-Day Hybrid Tracker & Commission Ledger</p>
+    </div>
+
+    <div class="main">
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard">
+        <div class="sub-nav">
+          <div class="seg-control">
+            <button class="seg-btn active" id="p-MONTH" onclick="setPeriod('MONTH')">This Month</button>
+            <button class="seg-btn" id="p-ALL" onclick="setPeriod('ALL')">All-Time</button>
+          </div>
+          <button class="cta-btn" onclick="openNewClientForm()">+ Add New Client</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><small>Your Net Share</small><h3 id="statNetShare" class="c-green">₹0</h3></div>
+          <div class="stat-box"><small>Total Gross Billed</small><h3 id="statGross" class="c-blue">₹0</h3></div>
+          <div class="stat-box"><small>Gym Cut (60%)</small><h3 id="statGymCut">₹0</h3></div>
+          <div class="stat-box"><small>Pending Fees</small><h3 id="statPending" class="c-amber">₹0</h3></div>
+          <div class="stat-box"><small>Renewals Due / Soon</small><h3 id="statRenewals" class="c-red">0</h3></div>
+        </div>
+
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="🔍 Search client name, goal, or injury..." oninput="renderDashboard()">
+          <select id="sourceFilter" onchange="renderDashboard()">
+            <option value="ALL">All Sources (Gym + Own)</option>
+            <option value="Gym PT">Gym PT Only (40%)</option>
+            <option value="Own">Own Clients Only (100%)</option>
+          </select>
+        </div>
+
+        <div class="filters">
+          <button class="pill active" id="f-ALL" onclick="setFilter('ALL')">All Clients</button>
+          <button class="pill" id="f-RENEWAL" onclick="setFilter('RENEWAL')">⚠️ Renewal Due / Soon</button>
+          <button class="pill" id="f-FEE_PENDING" onclick="setFilter('FEE_PENDING')">💰 Fee Pending</button>
+          <button class="pill" id="f-ACTIVE" onclick="setFilter('ACTIVE')">Active</button>
+        </div>
+
+        <div id="clientList">Loading your clients...</div>
+      </div>
+
+      <!-- ADD / EDIT CLIENT FORM VIEW -->
+      <div id="view-form" class="hidden">
+        <div class="sub-nav">
+          <button class="back-btn" onclick="switchView('dashboard')">← Back to Clients</button>
+        </div>
+
+        <div class="panel">
+          <h2 id="formHeading" style="font-size: 20px; font-weight: 800;">Add New Client</h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Package renews when either total sessions OR validity days finish first.</p>
+
+          <div class="form-grid">
+            <div><label>Client Name *</label><input type="text" id="cName" placeholder="e.g. Rohan Sharma"></div>
+            <div><label>WhatsApp Number *</label><input type="tel" id="cPhone" placeholder="e.g. 9876543210"></div>
+            <div>
+              <label>Client Source *</label>
+              <select id="cSource" onchange="autoFillShare()">
+                <option value="Gym PT">Gym PT (40% Coach / 60% Gym)</option>
+                <option value="Own">Own / Personal Client (100% Coach)</option>
+              </select>
+            </div>
+            <div><label>Your Commission Share (%) *</label><input type="number" id="cSharePct" value="40"></div>
+            <div>
+              <label>Primary Goal</label>
+              <select id="cGoal">
+                <option value="Fat Loss">Fat Loss</option>
+                <option value="Muscle Gain">Muscle Gain</option>
+                <option value="Strength & Conditioning">Strength & Conditioning</option>
+                <option value="Body Recomposition">Body Recomposition</option>
+                <option value="Sport Performance">Sport Performance</option>
+                <option value="Injury Rehab">Injury Rehab</option>
+              </select>
+            </div>
+            <div>
+              <label>Diet Preference</label>
+              <select id="cDiet">
+                <option value="Veg">Vegetarian</option>
+                <option value="Non-Veg">Non-Vegetarian</option>
+                <option value="Eggetarian">Eggetarian</option>
+              </select>
+            </div>
+            <div><label>Total Sessions in Package *</label><input type="number" id="cTotalSessions" value="20"></div>
+            <div><label>Validity Days (Month Limit) *</label><input type="number" id="cValidityDays" value="30"></div>
+            <div><label>Package Start Date *</label><input type="date" id="cStartDate"></div>
+            <div><label>Package Fee (₹) *</label><input type="number" id="cFeeAmount" placeholder="8000"></div>
+            <div>
+              <label>Fee Status</label>
+              <select id="cFeeStatus">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div id="editSessionsWrap" class="hidden">
+              <label>Sessions Completed So Far</label>
+              <input type="number" id="cSessionsDone" value="0">
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label>Injuries / Medical Notes (Leave blank if none)</label>
+              <input type="text" id="cInjuries" placeholder="e.g. Lower back L4-L5 sensitivity, avoid heavy deadlifts">
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label>Workout Split & Supplement Protocol</label>
+              <textarea id="cWorkoutSplit" rows="2" placeholder="e.g. 4-Day Upper/Lower • Whey 1 scoop post-workout, Creatine 5g daily"></textarea>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label>Daily Calorie & Macro Targets</label>
+              <input type="text" id="cMacroTargets" placeholder="e.g. 1,950 kcal • 140g Protein / 200g Carbs / 55g Fats">
+            </div>
+          </div>
+
+          <div style="margin-top: 22px; display: flex; gap: 10px;">
+            <button class="cta-btn" id="saveClientBtn" onclick="submitClient()">Save Client</button>
+            <button class="back-btn" onclick="switchView('dashboard')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RENEW CYCLE MODAL -->
+    <div id="renewModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 style="font-size: 18px; font-weight: 800;">🔄 Renew Client Cycle</h3>
+        <p id="renewClientTitle" style="font-size: 13px; color: var(--text-muted); margin-top: 3px;"></p>
+        <div class="form-grid" style="margin-top: 14px;">
+          <div>
+            <label>Source</label>
+            <select id="rSource" onchange="document.getElementById('rSharePct').value = this.value === 'Own' ? 100 : 40">
+              <option value="Gym PT">Gym PT (40%)</option>
+              <option value="Own">Own Client (100%)</option>
+            </select>
+          </div>
+          <div><label>Your Share (%)</label><input type="number" id="rSharePct"></div>
+          <div><label>Sessions</label><input type="number" id="rSessions" value="20"></div>
+          <div><label>Validity Days</label><input type="number" id="rDays" value="30"></div>
+          <div><label>New Start Date</label><input type="date" id="rStartDate"></div>
+          <div><label>Package Fee (₹)</label><input type="number" id="rFeeAmount"></div>
+          <div>
+            <label>Fee Status</label>
+            <select id="rFeeStatus">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end;">
+          <button class="back-btn" onclick="closeModal('renewModal')">Cancel</button>
+          <button class="cta-btn" onclick="confirmRenewal()">Start New Cycle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK-IN & PLAN MODAL -->
+    <div id="planModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 id="planModalTitle" style="font-size: 18px; font-weight: 800;">Client Plan & Check-Ins</h3>
+        <div id="planSummaryBox" style="background: var(--bg-subtle); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 13px; line-height: 1.5;"></div>
+
+        <h4 style="font-size: 14px; font-weight: 800; margin-top: 16px;">Log Weekly Check-In</h4>
+        <div class="form-grid" style="margin-top: 8px;">
+          <div><label>Date</label><input type="date" id="ciDate"></div>
+          <div><label>Weight (kg) *</label><input type="number" step="0.1" id="ciWeight" placeholder="74.5"></div>
+          <div><label>Waist (in)</label><input type="number" step="0.1" id="ciWaist" placeholder="32.0"></div>
+          <div><label>Notes</label><input type="text" id="ciNotes" placeholder="Energy good, strength up"></div>
+        </div>
+        <button class="cta-btn" style="margin-top: 12px; width: 100%;" onclick="submitCheckIn()">+ Save Check-In</button>
+
+        <h4 style="font-size: 14px; font-weight: 800; margin-top: 18px;">Recent Check-In History</h4>
+        <div id="ciHistoryList" style="margin-top: 6px;"></div>
+
+        <div style="margin-top: 16px; text-align: right;">
+          <button class="back-btn" onclick="closeModal('planModal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL ON THE LINE BELOW:
+      const API_URL = "https://script.google.com/macros/s/AKfycbxVYZzgk1V1HbDXIYKA-zb28pgc4gn2iwnH-uou0V-ssqs-DyP5ZGr3bsXRoOPaC4pCzg/exec";
+
+      let clients = [];
+      let checkIns = [];
+      let currentPeriod = 'MONTH';
+      let currentFilter = 'ALL';
+      let editingRowIndex = null;
+      let activeModalClient = null;
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      async function callApi(payload) {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Server error');
+        return json.data;
+      }
+
+      if (localStorage.getItem('ss_theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').innerText = '☀️ Light Mode';
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark');
+        localStorage.setItem('ss_theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeBtn').innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+
+      function switchView(view) {
+        document.getElementById('view-dashboard').classList.add('hidden');
+        document.getElementById('view-form').classList.add('hidden');
+        document.getElementById('view-' + view).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setPeriod(p) {
+        currentPeriod = p;
+        document.getElementById('p-MONTH').classList.toggle('active', p === 'MONTH');
+        document.getElementById('p-ALL').classList.toggle('active', p === 'ALL');
+        renderDashboard();
+      }
+
+      function setFilter(f) {
+        currentFilter = f;
+        document.querySelectorAll('.pill').forEach(el => el.classList.remove('active'));
+        document.getElementById('f-' + f).classList.add('active');
+        renderDashboard();
+      }
+
+      function autoFillShare() {
+        const src = document.getElementById('cSource').value;
+        document.getElementById('cSharePct').value = src === 'Own' ? 100 : 40;
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      // Initial Load
+      callApi({ action: 'getDashboard' })
+        .then(data => {
+          clients = data.clients || [];
+          checkIns = data.checkIns || [];
+          renderDashboard();
+        })
+        .catch(err => {
+          document.getElementById('clientList').innerHTML = `<div class="panel" style="color:#dc2626;">Error: ${err.message}</div>`;
+        });
+
+      function openNewClientForm() {
+        editingRowIndex = null;
+        document.getElementById('formHeading').innerText = 'Add New Client';
+        document.getElementById('saveClientBtn').innerText = 'Save Client';
+        document.getElementById('editSessionsWrap').classList.add('hidden');
+
+        ['cName', 'cPhone', 'cFeeAmount', 'cInjuries', 'cWorkoutSplit', 'cMacroTargets'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('cSource').value = 'Gym PT';
+        document.getElementById('cSharePct').value = 40;
+        document.getElementById('cTotalSessions').value = 20;
+        document.getElementById('cValidityDays').value = 30;
+        document.getElementById('cStartDate').value = getTodayStr();
+        document.getElementById('cFeeStatus').value = 'Paid';
+        switchView('form');
+      }
+
+      function openEditClientForm(rowIndex) {
+        const c = clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        editingRowIndex = rowIndex;
+        document.getElementById('formHeading').innerText = `Edit Client (${c.name})`;
+        document.getElementById('saveClientBtn').innerText = 'Save Changes';
+        document.getElementById('editSessionsWrap').classList.remove('hidden');
+
+        document.getElementById('cName').value = c.name;
+        document.getElementById('cPhone').value = c.phone;
+        document.getElementById('cSource').value = c.source;
+        document.getElementById('cSharePct').value = c.sharePct;
+        document.getElementById('cGoal').value = c.goal;
+        document.getElementById('cDiet').value = c.diet;
+        document.getElementById('cTotalSessions').value = c.totalSessions;
+        document.getElementById('cValidityDays').value = c.validityDays;
+        document.getElementById('cStartDate').value = c.startDate;
+        document.getElementById('cFeeAmount').value = c.feeAmount;
+        document.getElementById('cFeeStatus').value = c.feeStatus;
+        document.getElementById('cSessionsDone').value = c.sessionsDone;
+        document.getElementById('cInjuries').value = c.injuries;
+        document.getElementById('cWorkoutSplit').value = c.workoutSplit;
+        document.getElementById('cMacroTargets').value = c.macroTargets;
+        switchView('form');
+      }
+
+      async function submitClient() {
+        const existing = editingRowIndex ? clients.find(x => x.rowIndex === editingRowIndex) : null;
+        const form = {
+          name: document.getElementById('cName').value.trim(),
+          phone: document.getElementById('cPhone').value.trim(),
+          source: document.getElementById('cSource').value,
+          sharePct: document.getElementById('cSharePct').value,
+          goal: document.getElementById('cGoal').value,
+          diet: document.getElementById('cDiet').value,
+          totalSessions: document.getElementById('cTotalSessions').value,
+          validityDays: document.getElementById('cValidityDays').value,
+          startDate: document.getElementById('cStartDate').value,
+          feeAmount: document.getElementById('cFeeAmount').value,
+          feeStatus: document.getElementById('cFeeStatus').value,
+          sessionsDone: editingRowIndex ? document.getElementById('cSessionsDone').value : 0,
+          cycleNum: existing ? existing.cycleNum : 1,
+          injuries: document.getElementById('cInjuries').value.trim(),
+          workoutSplit: document.getElementById('cWorkoutSplit').value.trim(),
+          macroTargets: document.getElementById('cMacroTargets').value.trim(),
+          status: 'Active'
+        };
+
+        if (!form.name || !form.startDate || !form.feeAmount) {
+          alert('Please fill in Name, Start Date, and Package Fee.');
+          return;
+        }
+
+        const btn = document.getElementById('saveClientBtn');
+        btn.disabled = true;
+        btn.innerText = 'Saving...';
+
+        try {
+          const data = editingRowIndex
+            ? await callApi({ action: 'updateClient', rowIndex: editingRowIndex, form })
+            : await callApi({ action: 'addClient', form });
+          clients = data.clients;
+          checkIns = data.checkIns;
+          renderDashboard();
+          switchView('dashboard');
+        } catch (err) {
+          alert('Error: ' + err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function handleLogSession(rowIndex) {
+        const c = clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        c.sessionsDone += 1;
+        renderDashboard();
+        callApi({ action: 'logSession', rowIndex, note: '' });
+      }
+
+      function openRenewModal(rowIndex) {
+        const c = clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        activeModalClient = c;
+        document.getElementById('renewClientTitle').innerText = `Renewing ${c.name} (Starting Cycle #${c.cycleNum + 1})`;
+        document.getElementById('rSource').value = c.source;
+        document.getElementById('rSharePct').value = c.sharePct;
+        document.getElementById('rSessions').value = c.totalSessions;
+        document.getElementById('rDays').value = c.validityDays;
+        document.getElementById('rStartDate').value = getTodayStr();
+        document.getElementById('rFeeAmount').value = c.feeAmount;
+        document.getElementById('rFeeStatus').value = 'Paid';
+        document.getElementById('renewModal').classList.remove('hidden');
+      }
+
+      async function confirmRenewal() {
+        if (!activeModalClient) return;
+        const form = {
+          source: document.getElementById('rSource').value,
+          sharePct: document.getElementById('rSharePct').value,
+          totalSessions: document.getElementById('rSessions').value,
+          validityDays: document.getElementById('rDays').value,
+          startDate: document.getElementById('rStartDate').value,
+          feeAmount: document.getElementById('rFeeAmount').value,
+          feeStatus: document.getElementById('rFeeStatus').value
+        };
+        closeModal('renewModal');
+        const data = await callApi({ action: 'renewCycle', rowIndex: activeModalClient.rowIndex, form });
+        clients = data.clients;
+        renderDashboard();
+      }
+
+      function openPlanModal(rowIndex) {
+        const c = clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        activeModalClient = c;
+        document.getElementById('planModalTitle').innerText = `${c.name} — Plan & Check-Ins`;
+        document.getElementById('planSummaryBox').innerHTML = `
+          <div><strong>Workout & Supplements:</strong> ${c.workoutSplit || 'Not set yet'}</div>
+          <div style="margin-top:4px;"><strong>Daily Macros:</strong> ${c.macroTargets || 'Not set yet'}</div>
+          ${c.injuries ? `<div style="margin-top:4px; color:#dc2626;"><strong>⚠️ Injury Note:</strong> ${c.injuries}</div>` : ''}
+        `;
+        document.getElementById('ciDate').value = getTodayStr();
+        document.getElementById('ciWeight').value = '';
+        document.getElementById('ciWaist').value = '';
+        document.getElementById('ciNotes').value = '';
+        renderClientCheckIns(c.id);
+        document.getElementById('planModal').classList.remove('hidden');
+      }
+
+      function renderClientCheckIns(clientId) {
+        const list = checkIns.filter(x => x.clientId === clientId);
+        const box = document.getElementById('ciHistoryList');
+        if (list.length === 0) {
+          box.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted);">No check-ins recorded yet.</div>';
+          return;
+        }
+        box.innerHTML = list.map((item, idx) => {
+          const prev = list[idx + 1];
+          const delta = prev ? (item.weight - prev.weight).toFixed(1) : null;
+          const deltaTag = delta !== null ? ` (${delta > 0 ? '+' : ''}${delta} kg)` : '';
+          return `<div class="ci-row"><span><b>${item.date}</b>: ${item.weight} kg${deltaTag} • Waist: ${item.waist || '—'}"</span><span style="color:var(--text-muted);">${item.notes}</span></div>`;
+        }).join('');
+      }
+
+      async function submitCheckIn() {
+        if (!activeModalClient) return;
+        const weight = document.getElementById('ciWeight').value;
+        if (!weight) { alert('Enter weight in kg'); return; }
+        const payload = {
+          date: document.getElementById('ciDate').value,
+          clientId: activeModalClient.id,
+          clientName: activeModalClient.name,
+          weight,
+          waist: document.getElementById('ciWaist').value,
+          notes: document.getElementById('ciNotes').value.trim()
+        };
+        const data = await callApi({ action: 'addCheckIn', checkIn: payload });
+        checkIns = data.checkIns;
+        renderClientCheckIns(activeModalClient.id);
+        document.getElementById('ciWeight').value = '';
+        document.getElementById('ciNotes').value = '';
+      }
+
+      function handleMarkPaid(rowIndex) {
+        const c = clients.find(x => x.rowIndex === rowIndex);
+        if (c) c.feeStatus = 'Paid';
+        renderDashboard();
+        callApi({ action: 'markFeePaid', rowIndex });
+      }
+
+      async function handleDeleteClient(rowIndex, name) {
+        if (confirm(`Remove client "${name}"?`)) {
+          const data = await callApi({ action: 'deleteClient', rowIndex });
+          clients = data.clients;
+          renderDashboard();
+        }
+      }
+
+      function buildWhatsAppLink(c, remSessions, remDays) {
+        let digits = String(c.phone || '').replace(/\D/g, '');
+        if (digits.length === 10) digits = '91' + digits;
+        const msg = (remSessions <= 0 || remDays <= 0)
+          ? `Hi ${c.name}, your current Set & Scoop coaching cycle (${c.sessionsDone}/${c.totalSessions} sessions, valid till ${c.expiryDate}) has completed. Let's renew your next cycle to keep your momentum going! 💪`
+          : `Hi ${c.name}, quick update from Coach Soumya (Set & Scoop): You have completed ${c.sessionsDone}/${c.totalSessions} sessions (${remSessions} left) with ${remDays} days remaining in this cycle (expires ${c.expiryDate}).`;
+        return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderDashboard() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const monthPrefix = getTodayStr().slice(0, 7);
+
+        let gross = 0, netShare = 0, gymCut = 0, pendingFees = 0, renewalCount = 0;
+
+        clients.forEach(c => {
+          const remSessions = c.totalSessions - c.sessionsDone;
+          const exp = new Date(c.expiryDate);
+          exp.setHours(0, 0, 0, 0);
+          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+          if (remSessions <= 2 || remDays <= 3) renewalCount++;
+
+          if (currentPeriod === 'MONTH' && (!c.startDate || !c.startDate.startsWith(monthPrefix))) return;
+
+          const coachAmt = Math.round(c.feeAmount * (c.sharePct / 100));
+          const gymAmt = c.feeAmount - coachAmt;
+
+          gross += c.feeAmount;
+          netShare += coachAmt;
+          gymCut += gymAmt;
+          if (c.feeStatus === 'Pending') pendingFees += c.feeAmount;
+        });
+
+        document.getElementById('statNetShare').innerText = '₹' + netShare;
+        document.getElementById('statGross').innerText = '₹' + gross;
+        document.getElementById('statGymCut').innerText = '₹' + gymCut;
+        document.getElementById('statPending').innerText = '₹' + pendingFees;
+        document.getElementById('statRenewals').innerText = renewalCount;
+
+        const search = document.getElementById('searchInput').value.trim().toLowerCase();
+        const srcFilter = document.getElementById('sourceFilter').value;
+
+        const filtered = clients.filter(c => {
+          if (srcFilter !== 'ALL' && c.source !== srcFilter) return false;
+          if (search && !`${c.name} ${c.goal} ${c.injuries} ${c.diet}`.toLowerCase().includes(search)) return false;
+
+          const remSessions = c.totalSessions - c.sessionsDone;
+          const exp = new Date(c.expiryDate);
+          exp.setHours(0, 0, 0, 0);
+          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+          const needsRenewal = remSessions <= 2 || remDays <= 3;
+
+          if (currentFilter === 'RENEWAL') return needsRenewal;
+          if (currentFilter === 'FEE_PENDING') return c.feeStatus === 'Pending';
+          if (currentFilter === 'ACTIVE') return !needsRenewal;
+          return true;
+        });
+
+        const listEl = document.getElementById('clientList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="panel" style="text-align:center; color:var(--text-muted);">No matching clients found.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(c => {
+          const remSessions = c.totalSessions - c.sessionsDone;
+          const exp = new Date(c.expiryDate);
+          exp.setHours(0, 0, 0, 0);
+          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+
+          const sessionPct = Math.min(100, Math.round((c.sessionsDone / c.totalSessions) * 100));
+          const coachEarn = Math.round(c.feeAmount * (c.sharePct / 100));
+
+          let cardBorder = '';
+          let barClass = '';
+          let alertHtml = '';
+
+          if (remSessions <= 0) {
+            cardBorder = 'b-urgent';
+            barClass = 'urgent';
+            alertHtml = `<div class="alert-banner alert-urgent"><span>⚠️ Renewal Due: All ${c.totalSessions}/${c.totalSessions} sessions completed!</span><button class="act-btn act-renew" onclick="openRenewModal(${c.rowIndex})">🔄 Renew Now</button></div>`;
+          } else if (remDays <= 0) {
+            cardBorder = 'b-urgent';
+            barClass = 'urgent';
+            alertHtml = `<div class="alert-banner alert-urgent"><span>⚠️ Renewal Due: Month validity expired (${remSessions} unused session(s))</span><button class="act-btn act-renew" onclick="openRenewModal(${c.rowIndex})">🔄 Renew Now</button></div>`;
+          } else if (remSessions <= 2 || remDays <= 3) {
+            cardBorder = 'b-soon';
+            barClass = 'warn';
+            alertHtml = `<div class="alert-banner alert-soon"><span>⏰ Renew Soon: ${remSessions} session(s) left • ${remDays} day(s) left</span><button class="act-btn act-session" onclick="openRenewModal(${c.rowIndex})">🔄 Pre-Renew</button></div>`;
+          }
+
+          const srcTag = c.source === 'Own'
+            ? `<span class="tag tag-own">OWN (100%)</span>`
+            : `<span class="tag tag-gym">GYM PT (${c.sharePct}%)</span>`;
+
+          const injuryTag = c.injuries ? `<span class="tag tag-injury">⚠️ ${c.injuries}</span>` : '';
+          const safeName = c.name.replace(/'/g, "\\'");
+
+          return `
+            <div class="client-card ${cardBorder}">
+              <div class="cc-header">
+                <div class="cc-name-row">
+                  <span class="cc-name">${c.name}</span>
+                  ${srcTag}
+                  <span class="tag tag-goal">${c.goal} • ${c.diet}</span>
+                  ${injuryTag}
+                </div>
+                <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Cycle #${c.cycleNum}</span>
+              </div>
+
+              <div class="cc-grid">
+                <div class="cc-cell">
+                  <small>Sessions (${remSessions} Left)</small>
+                  <div class="val">${c.sessionsDone} / ${c.totalSessions}</div>
+                  <div class="prog-bar-wrap"><div class="prog-bar-fill ${barClass}" style="width:${sessionPct}%"></div></div>
+                </div>
+                <div class="cc-cell">
+                  <small>Month Validity (${remDays}d Left)</small>
+                  <div class="val">${c.expiryDate}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Started ${c.startDate}</div>
+                </div>
+                <div class="cc-cell">
+                  <small>Package Fee</small>
+                  <div class="val">₹${c.feeAmount}</div>
+                  <div style="font-size:11px; font-weight:700; color:${c.feeStatus === 'Paid' ? 'var(--accent)' : '#dc2626'};">${c.feeStatus}</div>
+                </div>
+                <div class="cc-cell">
+                  <small>Your Net Share</small>
+                  <div class="val c-green">₹${coachEarn}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">${c.source === 'Own' ? '100% Direct' : `Gym cut: ₹${c.feeAmount - coachEarn}`}</div>
+                </div>
+              </div>
+
+              ${alertHtml}
+
+              <div class="card-actions">
+                <button class="act-btn act-session" onclick="handleLogSession(${c.rowIndex})">✅ +1 Session Done</button>
+                <button class="act-btn act-plan" onclick="openPlanModal(${c.rowIndex})">📊 Plan & Check-In</button>
+                ${c.phone ? `<a class="act-btn act-wa" href="${buildWhatsAppLink(c, remSessions, remDays)}" target="_blank">💬 WhatsApp</a>` : ''}
+                ${c.feeStatus === 'Pending' ? `<button class="act-btn act-wa" onclick="handleMarkPaid(${c.rowIndex})">💰 Mark Paid</button>` : ''}
+                <div class="icon-group">
+                  <button class="act-icon" onclick="openRenewModal(${c.rowIndex})">🔄</button>
+                  <button class="act-icon" onclick="openEditClientForm(${c.rowIndex})">✏️ Edit</button>
+                  <button class="act-icon del" onclick="handleDeleteClient(${c.rowIndex}, '${safeName}')">🗑</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    </script>
+  </body>
+</html>
