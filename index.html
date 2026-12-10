@@ -1312,6 +1312,42 @@
           : '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No matching clients.</div>';
       }
 
+      function parseTemplateToDietPlan(t) {
+        const lines = String(t.workoutSplit || '').split('\n').map(l => l.trim()).filter(Boolean);
+        const meals = [];
+
+        lines.forEach(line => {
+          const clean = line.replace(/^[•\-*]\s*/, '');
+          const match = clean.match(/^([^:]+):\s*(.+?)(?:\s*\((\d+)\s*kcal\s*\|\s*(\d+)g\s*P\))?$/i);
+          if (match) {
+            const slot = match[1].trim();
+            const food = match[2].trim();
+            const kcal = Number(match[3]) || 200;
+            const pro = Number(match[4]) || 12;
+            const carb = Math.max(5, Math.round((kcal * 0.45) / 4));
+            const fat = Math.max(2, Math.round((kcal * 0.25) / 9));
+            meals.push({ slot, food, kcal, pro, carb, fat });
+          } else if (!clean.toLowerCase().endsWith('diet plan:')) {
+            meals.push({ slot: 'Protocol', food: clean, kcal: 0, pro: 0, carb: 0, fat: 0 });
+          }
+        });
+
+        const macroMatch = String(t.macroTargets || '').match(/~?(\d+)\s*kcal.*?(\d+)g\s*Protein.*?(\d+)g\s*Carbs.*?(\d+)g\s*Fats/i);
+        const dietType = t.title.toLowerCase().includes('non-veg') ? 'Non-Veg'
+          : (t.title.toLowerCase().includes('egg') ? 'Eggetarian' : 'Veg');
+
+        return {
+          clientName: document.getElementById('dgClientSelect') ? document.getElementById('dgClientSelect').value : '',
+          diet: dietType,
+          goal: t.category || 'Fat Loss',
+          meals: meals.length ? meals : [{ slot: 'Plan Details', food: t.workoutSplit, kcal: 0, pro: 0, carb: 0, fat: 0 }],
+          totKcal: macroMatch ? Number(macroMatch[1]) : meals.reduce((s, m) => s + m.kcal, 0),
+          totPro: macroMatch ? Number(macroMatch[2]) : meals.reduce((s, m) => s + m.pro, 0),
+          totCarb: macroMatch ? Number(macroMatch[3]) : meals.reduce((s, m) => s + m.carb, 0),
+          totFat: macroMatch ? Number(macroMatch[4]) : meals.reduce((s, m) => s + m.fat, 0)
+        };
+      }
+
       function renderTemplates() {
         const grid = document.getElementById('templatesGrid');
         if (!state.templates.length) {
@@ -1320,15 +1356,40 @@
         }
         grid.innerHTML = state.templates.map(t => `
           <div class="coach-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:16px;">${t.title}</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:15.5px;">${t.title}</strong>
               <span class="badge b-emerald">${t.category}</span>
             </div>
-            <div style="font-size:12.5px; color:var(--text-secondary); white-space:pre-line; background:var(--bg-elevated); padding:10px; border-radius:10px;">${t.workoutSplit}</div>
+            <div style="font-size:12.5px; color:var(--text-secondary); white-space:pre-line; background:var(--bg-elevated); padding:10px; border-radius:10px; max-height:170px; overflow-y:auto;">${t.workoutSplit}</div>
             <div style="font-size:12.5px; font-weight:700; color:var(--emerald);">${t.macroTargets}</div>
-            <button class="btn-sub" style="color:var(--red);" onclick="removeTemplate(${t.rowIndex})">Delete Template</button>
+            <div style="display:grid; grid-template-columns: 1fr auto auto auto; gap:6px; margin-top:auto;">
+              <button class="btn-checkin" style="padding:8px 10px; font-size:12px;" onclick="loadTemplateToEditor(${t.rowIndex})">✏️ Edit / Load</button>
+              <button class="btn-sub" style="padding:8px 10px; font-size:12px;" onclick="exportSavedTemplatePdf(${t.rowIndex}, 'download')" title="Download Branded PDF">📄 PDF</button>
+              <button class="btn-sub" style="padding:8px 10px; font-size:12px; color:var(--emerald); border-color:var(--emerald);" onclick="exportSavedTemplatePdf(${t.rowIndex}, 'whatsapp')" title="Share PDF on WhatsApp">📲 WP</button>
+              <button class="btn-sub" style="padding:8px 10px; font-size:12px; color:var(--red);" onclick="removeTemplate(${t.rowIndex})" title="Delete Template">🗑</button>
+            </div>
           </div>
         `).join('');
+      }
+
+      function loadTemplateToEditor(rowIndex) {
+        const t = state.templates.find(x => x.rowIndex === rowIndex);
+        if (!t) return;
+        populateDietClientDropdown();
+        currentDietPlan = parseTemplateToDietPlan(t);
+        renderEditableDietList();
+        document.getElementById('dgPreviewWrap').classList.remove('hidden');
+        document.getElementById('dgPreviewWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      async function exportSavedTemplatePdf(rowIndex, mode) {
+        const t = state.templates.find(x => x.rowIndex === rowIndex);
+        if (!t) return;
+        populateDietClientDropdown();
+        currentDietPlan = parseTemplateToDietPlan(t);
+        renderEditableDietList();
+        document.getElementById('dgPreviewWrap').classList.remove('hidden');
+        await exportDietPdf(mode);
       }
 
       function setLedgerPeriod(p) {
