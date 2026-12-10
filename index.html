@@ -1,411 +1,642 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Set & Scoop">
-    <title>Set & Scoop — Coaching Portal</title>
+    <title>Set & Scoop — Performance Coaching</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg-page: #f6f8f7;
-        --bg-hero: linear-gradient(180deg, #e2f5ec 0%, #f6f8f7 100%);
-        --bg-card: #ffffff;
-        --bg-subtle: #f1f5f3;
-        --bg-input: #f8faf9;
-        --border-color: #dce6e1;
-        --text-main: #131c18;
-        --text-muted: #5d6e66;
-        --accent: #059669;
-        --accent-hover: #047857;
-        --accent-soft: #ecfdf5;
-        --shadow-card: 0 10px 28px rgba(19, 28, 24, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
-        --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.06);
+        /* Default Dark Athletic Obsidian & Emerald */
+        --bg-app: #0a0d0c;
+        --bg-surface: #121715;
+        --bg-elevated: #19211e;
+        --bg-input: #141a18;
+        --border: #24302b;
+        --text-primary: #f3f7f5;
+        --text-secondary: #8ea199;
+        --emerald: #10b981;
+        --emerald-bright: #34d399;
+        --emerald-dim: rgba(16, 185, 129, 0.14);
+        --amber: #f59e0b;
+        --amber-dim: rgba(245, 158, 11, 0.15);
+        --red: #ef4444;
+        --red-dim: rgba(239, 68, 68, 0.15);
+        --blue: #3b82f6;
+        --blue-dim: rgba(59, 130, 246, 0.15);
+        --nav-bg: rgba(18, 23, 21, 0.92);
       }
 
-      body.dark {
-        --bg-page: #0f1412;
-        --bg-hero: linear-gradient(180deg, #132920 0%, #0f1412 100%);
-        --bg-card: #171f1c;
-        --bg-subtle: #1f2925;
-        --bg-input: #202b26;
-        --border-color: #2b3832;
-        --text-main: #f0f5f2;
-        --text-muted: #94a69e;
-        --accent: #10b981;
-        --accent-hover: #34d399;
-        --accent-soft: #112e24;
-        --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
-        --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.35);
+      body.light {
+        --bg-app: #f3f6f4;
+        --bg-surface: #ffffff;
+        --bg-elevated: #eef3f0;
+        --bg-input: #f7faf8;
+        --border: #d7e2dc;
+        --text-primary: #101815;
+        --text-secondary: #566960;
+        --emerald: #059669;
+        --emerald-bright: #047857;
+        --emerald-dim: rgba(5, 150, 105, 0.12);
+        --amber: #d97706;
+        --amber-dim: rgba(217, 119, 6, 0.12);
+        --red: #dc2626;
+        --red-dim: rgba(220, 38, 38, 0.12);
+        --blue: #2563eb;
+        --blue-dim: rgba(37, 99, 235, 0.12);
+        --nav-bg: rgba(255, 255, 255, 0.94);
       }
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
       body {
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        background-color: var(--bg-page);
-        color: var(--text-main);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-app);
+        color: var(--text-primary);
         min-height: 100vh;
-        transition: background-color 0.25s ease, color 0.25s ease;
+        padding-bottom: 92px;
+        transition: background 0.2s, color 0.2s;
       }
 
-      .topbar {
-        display: flex; justify-content: space-between; align-items: center;
-        max-width: 1060px; margin: 0 auto; padding: 18px 24px;
+      /* TOP HEADER */
+      .app-header {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--nav-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
       }
-      .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-      .brand-icon {
-        width: 36px; height: 36px; background: var(--accent); border-radius: 10px;
-        display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;
-        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+      .header-inner {
+        max-width: 1040px; margin: 0 auto;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
       }
-      .brand-name { font-weight: 800; font-size: 19px; color: var(--accent); letter-spacing: -0.4px; }
-      .theme-btn {
-        background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
-        padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px;
-        font-weight: 600; cursor: pointer; box-shadow: var(--shadow-pill);
+      .brand-lockup { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+      .brand-logo {
+        width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
+        border: 1px solid var(--border);
+      }
+      .brand-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 19px; font-weight: 700; letter-spacing: -0.4px;
+      }
+      .brand-title span { color: var(--emerald); }
+      .brand-sub { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+
+      /* DESKTOP NAV TABS */
+      .desktop-nav { display: flex; gap: 6px; background: var(--bg-elevated); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+      .d-tab {
+        border: none; background: transparent; color: var(--text-secondary);
+        padding: 7px 14px; border-radius: 9px; font-family: inherit; font-size: 13px;
+        font-weight: 700; cursor: pointer; transition: 0.15s;
+      }
+      .d-tab.active { background: var(--emerald); color: #fff; }
+      @media (max-width: 720px) { .desktop-nav { display: none; } }
+
+      .header-actions { display: flex; align-items: center; gap: 8px; }
+      .icon-pill {
+        background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border);
+        height: 36px; padding: 0 12px; border-radius: 10px; font-family: inherit;
+        font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      }
+      .btn-emerald {
+        background: var(--emerald); color: #fff; border: none;
+        height: 36px; padding: 0 14px; border-radius: 10px; font-family: inherit;
+        font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      }
+      .btn-emerald:hover { opacity: 0.92; }
+
+      /* BOTTOM TAB BAR (MOBILE) */
+      .bottom-nav {
+        display: none;
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      }
+      @media (max-width: 720px) { .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); } }
+      .b-tab {
+        background: transparent; border: none; color: var(--text-secondary);
+        font-family: inherit; font-size: 11px; font-weight: 700;
+        display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 0;
+      }
+      .b-tab .ico { font-size: 19px; line-height: 1; }
+      .b-tab.active { color: var(--emerald); }
+
+      /* CONTAINER */
+      .container { max-width: 1040px; margin: 0 auto; padding: 22px 18px; }
+      .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+      .section-title { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+      .section-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+      /* HERO METRIC STRIP */
+      .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+      @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+      .kpi-card {
+        background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+        padding: 16px; position: relative; overflow: hidden;
+      }
+      .kpi-card small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-secondary); }
+      .kpi-card .num { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin-top: 6px; }
+      .kpi-card .sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
+
+      /* GYM FLOOR CLIENT ROW / CARD */
+      .floor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+      .coach-card {
+        background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px;
+        padding: 16px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.15s;
+      }
+      .coach-card:hover { border-color: var(--emerald); }
+      .coach-card.urgent { border-color: var(--red); }
+      .coach-card.soon { border-color: var(--amber); }
+
+      .cc-top { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+      .ring-wrap { position: relative; width: 58px; height: 58px; flex-shrink: 0; }
+      .ring-wrap svg { transform: rotate(-90deg); width: 58px; height: 58px; }
+      .ring-bg { fill: none; stroke: var(--bg-elevated); stroke-width: 5.5; }
+      .ring-fg { fill: none; stroke: var(--emerald); stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.3s; }
+      .ring-fg.soon { stroke: var(--amber); }
+      .ring-fg.urgent { stroke: var(--red); }
+      .ring-text {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; font-size: 12px; font-weight: 800; line-height: 1.1;
+      }
+      .ring-text small { font-size: 9px; color: var(--text-secondary); font-weight: 700; }
+
+      .cc-meta { flex: 1; min-width: 0; }
+      .cc-name { font-size: 16.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .badge-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+      .badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
+      .b-emerald { background: var(--emerald-dim); color: var(--emerald-bright); }
+      .b-blue { background: var(--blue-dim); color: var(--blue); }
+      .b-amber { background: var(--amber-dim); color: var(--amber); }
+      .b-red { background: var(--red-dim); color: var(--red); }
+      .b-muted { background: var(--bg-elevated); color: var(--text-secondary); }
+
+      .cc-status-line {
+        font-size: 12px; color: var(--text-secondary); background: var(--bg-elevated);
+        padding: 8px 11px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+      }
+      .cc-footer { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+      .btn-checkin {
+        background: var(--emerald); color: #fff; border: none; border-radius: 10px;
+        padding: 9px 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      }
+      .btn-checkin.renew { background: var(--red); }
+      .btn-sub {
+        background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border);
+        border-radius: 10px; padding: 9px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+        cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
       }
 
-      .hero-wrap {
-        background: var(--bg-hero); border-bottom: 1px solid var(--border-color);
-        padding: 16px 24px 36px; text-align: center;
+      /* SEARCH & FILTER BAR */
+      .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+      .search-box {
+        flex: 1; min-width: 220px; background: var(--bg-surface); border: 1px solid var(--border);
+        color: var(--text-primary); padding: 10px 14px; border-radius: 12px; font-family: inherit; font-size: 14px; outline: none;
       }
-      .hero-title { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 5px; }
-      .hero-sub { font-size: 13.5px; color: var(--text-muted); }
-
-      .main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
-
-      .sub-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-      .back-btn {
-        background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
-        padding: 9px 16px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      .search-box:focus { border-color: var(--emerald); }
+      .chip-group { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+      .chip {
+        background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary);
+        padding: 8px 13px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700;
+        cursor: pointer; white-space: nowrap;
       }
-      .back-btn:hover { border-color: var(--accent); color: var(--accent); }
-      .cta-btn {
-        background: var(--accent); color: #fff; border: none; padding: 11px 22px;
-        border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 700;
-        cursor: pointer; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      .chip.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+      /* SLIDE-OVER DRAWER / MODAL */
+      .drawer-backdrop {
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 100;
+        display: flex; justify-content: flex-end;
       }
-      .cta-btn:hover { background: var(--accent-hover); }
-
-      .period-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-      .seg-control { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 999px; padding: 3px; box-shadow: var(--shadow-pill); }
-      .seg-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-      .seg-btn.active { background: var(--accent); color: #fff; }
-
-      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
-      .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; box-shadow: var(--shadow-card); }
-      .stat-box small { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
-      .stat-box h3 { font-size: 20px; font-weight: 800; margin-top: 6px; }
-      .c-green { color: var(--accent); }
-      .c-blue { color: #2563eb; }
-      .c-amber { color: #d97706; }
-      .c-red { color: #dc2626; }
-
-      .search-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 14px; }
-      @media (max-width: 640px) { .search-row { grid-template-columns: 1fr; } }
-
-      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-      .pill { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-color); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-      .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-      /* CLIENT CARD */
-      .client-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 18px;
-        padding: 20px;
-        margin-bottom: 16px;
-        box-shadow: var(--shadow-card);
-        position: relative;
-        overflow: hidden;
+      .drawer-panel {
+        width: 100%; max-width: 540px; height: 100%; background: var(--bg-surface);
+        border-left: 1px solid var(--border); overflow-y: auto; padding: 22px 20px 40px;
+        animation: slideIn 0.22s ease-out;
       }
-      .client-card::before {
-        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent);
-      }
-      .b-urgent::before { background: #dc2626; }
-      .b-soon::before { background: #f59e0b; }
+      @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-      .cc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-      .cc-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .cc-name { font-size: 18px; font-weight: 800; }
-      .tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; text-transform: uppercase; }
-      .tag-gym { background: #eff6ff; color: #1d4ed8; }
-      .tag-own { background: var(--accent-soft); color: var(--accent); }
-      body.dark .tag-gym { background: #172554; color: #93c5fd; }
-      .tag-goal { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color); }
-      .tag-injury { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-      body.dark .tag-injury { background: #2f1515; color: #fca5a5; border-color: #7f1d1d; }
-
-      .cc-grid {
-        display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-        background: var(--bg-subtle); border: 1px solid var(--border-color);
-        border-radius: 12px; padding: 12px 14px; margin-top: 14px;
+      .drawer-tabs {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+        background: var(--bg-elevated); padding: 4px; border-radius: 12px; margin: 16px 0;
       }
-      @media (max-width: 680px) { .cc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-      .cc-cell small { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
-      .cc-cell .val { font-size: 14px; font-weight: 800; }
-
-      .prog-bar-wrap { height: 6px; background: var(--border-color); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-      .prog-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s; }
-      .prog-bar-fill.warn { background: #f59e0b; }
-      .prog-bar-fill.urgent { background: #dc2626; }
-
-      .alert-banner {
-        margin-top: 12px; padding: 8px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
-        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      .dr-tab {
+        border: none; background: transparent; color: var(--text-secondary); padding: 8px 4px;
+        border-radius: 9px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
       }
-      .alert-urgent { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-      body.dark .alert-urgent { background: #2f1515; color: #fca5a5; border-color: #7f1d1d; }
-      .alert-soon { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-      body.dark .alert-soon { background: #2e210d; color: #fcd34d; border-color: #78350f; }
+      .dr-tab.active { background: var(--emerald); color: #fff; }
 
-      .card-actions {
-        margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);
-        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-      }
-      .act-btn {
-        padding: 8px 13px; border-radius: 9px; border: none; font-family: inherit;
-        font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-      }
-      .act-session { background: var(--accent); color: #fff; }
-      .act-renew { background: #dc2626; color: #fff; }
-      .act-wa { background: #dcfce7; color: #15803d; }
-      body.dark .act-wa { background: #14532d; color: #86efac; }
-      .act-plan { background: #eff6ff; color: #1d4ed8; }
-      body.dark .act-plan { background: #172554; color: #93c5fd; }
-
-      .icon-group { margin-left: auto; display: flex; gap: 6px; }
-      .act-icon {
-        padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-color);
-        background: var(--bg-subtle); color: var(--text-muted); font-family: inherit;
-        font-size: 12px; font-weight: 700; cursor: pointer;
-      }
-      .act-icon.del:hover { color: #dc2626; border-color: #fecaca; }
-
-      .panel {
-        background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px;
-        padding: 26px; box-shadow: var(--shadow-card); max-width: 740px; margin: 0 auto;
-      }
-      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-top: 16px; }
-      label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+      /* FORM CONTROLS */
+      .form-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+      .f-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 540px) { .f-grid { grid-template-columns: 1fr; } }
+      .f-full { grid-column: 1 / -1; }
+      label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
       input, select, textarea {
-        width: 100%; padding: 10px 12px; border: 1px solid var(--border-color);
-        background: var(--bg-input); color: var(--text-main); border-radius: 10px;
-        font-family: inherit; font-size: 15px; outline: none;
+        width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+        color: var(--text-primary); padding: 10px 12px; border-radius: 10px;
+        font-family: inherit; font-size: 14.5px; outline: none;
       }
-      input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+      input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
 
-      .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; overflow-y: auto; }
-      .modal-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 24px; width: 100%; max-width: 500px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); max-height: 90vh; overflow-y: auto; }
-      .ci-row { padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; display: flex; justify-content: space-between; }
+      /* CHART & TABLES */
+      .chart-box {
+        background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px;
+        padding: 14px; margin-bottom: 14px;
+      }
+      .list-row {
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        padding: 11px 14px; background: var(--bg-surface); border: 1px solid var(--border);
+        border-radius: 12px; margin-bottom: 8px; font-size: 13px;
+      }
       .hidden { display: none !important; }
     </style>
   </head>
   <body>
-    <div class="hero-wrap">
-      <div class="topbar">
-        <div class="brand" onclick="switchView('dashboard')">
-          <div class="brand-icon">🏋️</div>
-          <span class="brand-name">Set & Scoop</span>
-        </div>
-        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
-      </div>
-      <h1 class="hero-title">Personal Training & Nutrition Command Center</h1>
-      <p class="hero-sub">Coach Soumya Ranjan Kalia • 20-Session / 30-Day Hybrid Tracker & Commission Ledger</p>
-    </div>
-
-    <div class="main">
-      <!-- DASHBOARD VIEW -->
-      <div id="view-dashboard">
-        <div class="sub-nav">
-          <div class="seg-control">
-            <button class="seg-btn active" id="p-MONTH" onclick="setPeriod('MONTH')">This Month</button>
-            <button class="seg-btn" id="p-ALL" onclick="setPeriod('ALL')">All-Time</button>
+    <!-- TOP APP BAR -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup" onclick="goTab('today')">
+          <img src="logo.png" alt="Set & Scoop" class="brand-logo" onerror="this.style.display='none'">
+          <div>
+            <div class="brand-title">SET <span>&</span> SCOOP</div>
+            <div class="brand-sub">Coach Soumya Ranjan Kalia</div>
           </div>
-          <button class="cta-btn" onclick="openNewClientForm()">+ Add New Client</button>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-box"><small>Your Net Share</small><h3 id="statNetShare" class="c-green">₹0</h3></div>
-          <div class="stat-box"><small>Total Gross Billed</small><h3 id="statGross" class="c-blue">₹0</h3></div>
-          <div class="stat-box"><small>Gym Cut (60%)</small><h3 id="statGymCut">₹0</h3></div>
-          <div class="stat-box"><small>Pending Fees</small><h3 id="statPending" class="c-amber">₹0</h3></div>
-          <div class="stat-box"><small>Renewals Due / Soon</small><h3 id="statRenewals" class="c-red">0</h3></div>
-        </div>
+        <nav class="desktop-nav">
+          <button class="d-tab active" id="dt-today" onclick="goTab('today')">⚡ Today</button>
+          <button class="d-tab" id="dt-roster" onclick="goTab('roster')">👥 Roster</button>
+          <button class="d-tab" id="dt-templates" onclick="goTab('templates')">📋 Programs</button>
+          <button class="d-tab" id="dt-ledger" onclick="goTab('ledger')">💰 Ledger</button>
+        </nav>
 
-        <div class="search-row">
-          <input type="text" id="searchInput" placeholder="🔍 Search client name, goal, or injury..." oninput="renderDashboard()">
-          <select id="sourceFilter" onchange="renderDashboard()">
-            <option value="ALL">All Sources (Gym + Own)</option>
-            <option value="Gym PT">Gym PT Only (40%)</option>
-            <option value="Own">Own Clients Only (100%)</option>
-          </select>
+        <div class="header-actions">
+          <button class="icon-pill" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+          <button class="btn-emerald" onclick="openAddClientDrawer()">+ Client</button>
         </div>
-
-        <div class="filters">
-          <button class="pill active" id="f-ALL" onclick="setFilter('ALL')">All Clients</button>
-          <button class="pill" id="f-RENEWAL" onclick="setFilter('RENEWAL')">⚠️ Renewal Due / Soon</button>
-          <button class="pill" id="f-FEE_PENDING" onclick="setFilter('FEE_PENDING')">💰 Fee Pending</button>
-          <button class="pill" id="f-ACTIVE" onclick="setFilter('ACTIVE')">Active</button>
-        </div>
-
-        <div id="clientList">Loading your clients...</div>
       </div>
+    </header>
 
-      <!-- ADD / EDIT CLIENT FORM VIEW -->
-      <div id="view-form" class="hidden">
-        <div class="sub-nav">
-          <button class="back-btn" onclick="switchView('dashboard')">← Back to Clients</button>
+    <!-- MOBILE BOTTOM TAB BAR -->
+    <nav class="bottom-nav">
+      <button class="b-tab active" id="bt-today" onclick="goTab('today')"><span class="ico">⚡</span>Today</button>
+      <button class="b-tab" id="bt-roster" onclick="goTab('roster')"><span class="ico">👥</span>Roster</button>
+      <button class="b-tab" id="bt-templates" onclick="goTab('templates')"><span class="ico">📋</span>Programs</button>
+      <button class="b-tab" id="bt-ledger" onclick="goTab('ledger')"><span class="ico">💰</span>Ledger</button>
+    </nav>
+
+    <main class="container">
+      <!-- SCREEN 1: TODAY (GYM FLOOR COMMAND) -->
+      <section id="screen-today">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Gym Floor Command</h1>
+            <p class="section-desc" id="todayDateLabel">Tap +1 Session as clients train • Renews at 20 sessions or 30 days</p>
+          </div>
         </div>
 
-        <div class="panel">
-          <h2 id="formHeading" style="font-size: 20px; font-weight: 800;">Add New Client</h2>
-          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Package renews when either total sessions OR validity days finish first.</p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>Active Roster</small>
+            <div class="num" id="kpiActive">0</div>
+            <div class="sub" id="kpiSplitSub">0 Gym • 0 Own</div>
+          </div>
+          <div class="kpi-card">
+            <small>Trained Today</small>
+            <div class="num" style="color:var(--emerald);" id="kpiTrainedToday">0</div>
+            <div class="sub">Logged sessions</div>
+          </div>
+          <div class="kpi-card">
+            <small>Renewals Due / Soon</small>
+            <div class="num" style="color:var(--red);" id="kpiRenewals">0</div>
+            <div class="sub">≤2 sessions or ≤3 days</div>
+          </div>
+          <div class="kpi-card">
+            <small>This Month Take-Home</small>
+            <div class="num" style="color:var(--emerald);" id="kpiMonthNet">₹0</div>
+            <div class="sub" id="kpiMonthPending">₹0 pending</div>
+          </div>
+        </div>
 
-          <div class="form-grid">
-            <div><label>Client Name *</label><input type="text" id="cName" placeholder="e.g. Rohan Sharma"></div>
-            <div><label>WhatsApp Number *</label><input type="tel" id="cPhone" placeholder="e.g. 9876543210"></div>
+        <div id="urgentSection" class="hidden" style="margin-bottom: 24px;">
+          <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber); margin-bottom: 10px;">⚠️ Priority Renewals & Expiring Cycles</h3>
+          <div class="floor-grid" id="urgentGrid"></div>
+        </div>
+
+        <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 10px;">Active Clients — Quick Session Check-In</h3>
+        <div class="floor-grid" id="todayGrid">Loading your roster...</div>
+
+        <div style="margin-top: 26px;">
+          <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 10px;">Today's Completed Sessions</h3>
+          <div id="todayLogsFeed"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: FULL CLIENT ROSTER -->
+      <section id="screen-roster" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Client Roster</h1>
+            <p class="section-desc">Tap any client card to manage workouts, macros, check-in charts, or renew cycle</p>
+          </div>
+          <button class="btn-emerald" onclick="openAddClientDrawer()">+ Add New Client</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" class="search-box" id="rosterSearch" placeholder="Search name, goal, diet, or injury..." oninput="renderRoster()">
+          <div class="chip-group">
+            <button class="chip active" id="rf-ALL" onclick="setRosterFilter('ALL')">All</button>
+            <button class="chip" id="rf-GYM" onclick="setRosterFilter('GYM')">Gym PT (40%)</button>
+            <button class="chip" id="rf-OWN" onclick="setRosterFilter('OWN')">Own (100%)</button>
+            <button class="chip" id="rf-RENEW" onclick="setRosterFilter('RENEW')">Renewal Due</button>
+            <button class="chip" id="rf-UNPAID" onclick="setRosterFilter('UNPAID')">Fee Pending</button>
+          </div>
+        </div>
+
+        <div class="floor-grid" id="rosterGrid"></div>
+      </section>
+
+      <!-- SCREEN 3: PROGRAM & SUPPLEMENT TEMPLATES -->
+      <section id="screen-templates" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Workout & Nutrition Templates</h1>
+            <p class="section-desc">Build reusable training splits, supplement stacks, and macro targets to assign in 1 click</p>
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-bottom: 22px;">
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">+ Create New Protocol Template</h3>
+          <div class="f-grid">
+            <div><label>Template Name *</label><input type="text" id="tplTitle" placeholder="e.g. Veg Fat Loss 1800 kcal + Whey/Creatine"></div>
             <div>
-              <label>Client Source *</label>
-              <select id="cSource" onchange="autoFillShare()">
-                <option value="Gym PT">Gym PT (40% Coach / 60% Gym)</option>
-                <option value="Own">Own / Personal Client (100% Coach)</option>
-              </select>
-            </div>
-            <div><label>Your Commission Share (%) *</label><input type="number" id="cSharePct" value="40"></div>
-            <div>
-              <label>Primary Goal</label>
-              <select id="cGoal">
+              <label>Category</label>
+              <select id="tplCat">
                 <option value="Fat Loss">Fat Loss</option>
                 <option value="Muscle Gain">Muscle Gain</option>
-                <option value="Strength & Conditioning">Strength & Conditioning</option>
-                <option value="Body Recomposition">Body Recomposition</option>
-                <option value="Sport Performance">Sport Performance</option>
-                <option value="Injury Rehab">Injury Rehab</option>
+                <option value="Strength">Strength</option>
+                <option value="Recomp">Body Recomp</option>
               </select>
             </div>
-            <div>
-              <label>Diet Preference</label>
-              <select id="cDiet">
-                <option value="Veg">Vegetarian</option>
-                <option value="Non-Veg">Non-Vegetarian</option>
-                <option value="Eggetarian">Eggetarian</option>
-              </select>
+            <div class="f-full"><label>Workout Split & Supplement Stack *</label><textarea id="tplWorkout" rows="3" placeholder="Day 1: Upper Push | Day 2: Lower | Day 3: Upper Pull | Day 4: Full Body&#10;Supplements: Whey 1 scoop post-workout, Creatine 5g, Omega-3"></textarea></div>
+            <div class="f-full"><label>Daily Calorie & Macro Targets *</label><input type="text" id="tplMacros" placeholder="1,850 kcal • 140g Protein / 185g Carbs / 55g Fats"></div>
+          </div>
+          <button class="btn-emerald" style="margin-top: 14px;" onclick="saveNewTemplate()">Save Template</button>
+        </div>
+
+        <div class="floor-grid" id="templatesGrid"></div>
+      </section>
+
+      <!-- SCREEN 4: REVENUE & ATTENDANCE LEDGER -->
+      <section id="screen-ledger" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Earnings & Session Ledger</h1>
+            <p class="section-desc">Automatic 40% Gym PT vs. 100% Own Client commission accounting</p>
+          </div>
+          <div class="chip-group">
+            <button class="chip active" id="lp-MONTH" onclick="setLedgerPeriod('MONTH')">This Month</button>
+            <button class="chip" id="lp-ALL" onclick="setLedgerPeriod('ALL')">All-Time</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>Your Net Share</small>
+            <div class="num" style="color:var(--emerald);" id="ledNet">₹0</div>
+            <div class="sub">Direct take-home earnings</div>
+          </div>
+          <div class="kpi-card">
+            <small>Total Gross Billed</small>
+            <div class="num" id="ledGross">₹0</div>
+            <div class="sub">Gym PT + Own combined</div>
+          </div>
+          <div class="kpi-card">
+            <small>Gym Share (60%)</small>
+            <div class="num" style="color:var(--blue);" id="ledGym">₹0</div>
+            <div class="sub">Gym floor commission</div>
+          </div>
+          <div class="kpi-card">
+            <small>Pending Collection</small>
+            <div class="num" style="color:var(--amber);" id="ledPending">₹0</div>
+            <div class="sub">Unpaid client packages</div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 10px;">Recent Session Attendance Log</h3>
+        <div id="ledgerLogsList"></div>
+      </section>
+    </main>
+
+    <!-- SLIDE-OVER DRAWER: CLIENT DEEP-DIVE & EDIT -->
+    <div id="clientDrawer" class="drawer-backdrop hidden" onclick="if(event.target===this) closeDrawer('clientDrawer')">
+      <div class="drawer-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 id="drClientName" style="font-size: 20px; font-weight: 800;">Client Name</h2>
+            <div id="drClientMeta" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;"></div>
+          </div>
+          <button class="icon-pill" onclick="closeDrawer('clientDrawer')">✕ Close</button>
+        </div>
+
+        <div class="drawer-tabs">
+          <button class="dr-tab active" id="drt-overview" onclick="switchDrawerTab('overview')">Overview</button>
+          <button class="dr-tab" id="drt-program" onclick="switchDrawerTab('program')">Plan & Supps</button>
+          <button class="dr-tab" id="drt-progress" onclick="switchDrawerTab('progress')">Check-Ins</button>
+          <button class="dr-tab" id="drt-renew" onclick="switchDrawerTab('renew')">Renew / Edit</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="dr-overview">
+          <div id="drOverviewStats" class="kpi-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;"></div>
+          <div id="drInjuryBox" class="hidden" style="background:var(--red-dim); border:1px solid var(--red); color:var(--red); padding:11px 14px; border-radius:12px; font-size:13px; font-weight:700; margin-bottom:14px;"></div>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button class="btn-checkin" style="padding:12px;" onclick="logSessionFromDrawer()">✅ Log +1 Session Completed Today</button>
+            <a id="drWaBtn" href="#" target="_blank" class="btn-sub" style="padding:11px; background:var(--emerald-dim); color:var(--emerald-bright); border-color:var(--emerald);">💬 Send Progress & Session Update on WhatsApp</a>
+            <button id="drMarkPaidBtn" class="btn-sub hidden" style="padding:11px;" onclick="markPaidFromDrawer()">💰 Mark Package Fee as Paid</button>
+            <button class="btn-sub" style="padding:11px; color:var(--red);" onclick="deleteFromDrawer()">🗑 Remove Client</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: WORKOUT, SUPPLEMENTS & MACROS -->
+        <div id="dr-program" class="hidden">
+          <div style="margin-bottom: 12px;">
+            <label>Apply Saved Template (Optional)</label>
+            <select id="drTemplateSelect" onchange="applyTemplateToDrawer()">
+              <option value="">-- Choose a saved template --</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 12px;">
+            <label>Workout Split & Supplement Protocol</label>
+            <textarea id="drWorkoutInput" rows="5" placeholder="Enter weekly training split & supplements..."></textarea>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label>Daily Calorie & Macro Targets</label>
+            <input type="text" id="drMacroInput" placeholder="e.g. 2,000 kcal • 150g P / 210g C / 60g F">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-emerald" style="flex:1; justify-content:center;" onclick="saveDrawerPlan()">Save Plan</button>
+            <a id="drSharePlanWa" href="#" target="_blank" class="btn-sub">📲 Share Plan on WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- TAB 3: PROGRESS CHART & CHECK-INS -->
+        <div id="dr-progress" class="hidden">
+          <div class="chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px;">Weight Trend (kg)</strong>
+              <span id="drWeightDelta" style="font-size:12px; font-weight:800; color:var(--emerald);"></span>
             </div>
-            <div><label>Total Sessions in Package *</label><input type="number" id="cTotalSessions" value="20"></div>
-            <div><label>Validity Days (Month Limit) *</label><input type="number" id="cValidityDays" value="30"></div>
-            <div><label>Package Start Date *</label><input type="date" id="cStartDate"></div>
-            <div><label>Package Fee (₹) *</label><input type="number" id="cFeeAmount" placeholder="8000"></div>
-            <div>
-              <label>Fee Status</label>
-              <select id="cFeeStatus">
-                <option value="Paid">Paid</option>
-                <option value="Pending">Pending</option>
-              </select>
-            </div>
-            <div id="editSessionsWrap" class="hidden">
-              <label>Sessions Completed So Far</label>
-              <input type="number" id="cSessionsDone" value="0">
-            </div>
-            <div style="grid-column: 1 / -1;">
-              <label>Injuries / Medical Notes (Leave blank if none)</label>
-              <input type="text" id="cInjuries" placeholder="e.g. Lower back L4-L5 sensitivity, avoid heavy deadlifts">
-            </div>
-            <div style="grid-column: 1 / -1;">
-              <label>Workout Split & Supplement Protocol</label>
-              <textarea id="cWorkoutSplit" rows="2" placeholder="e.g. 4-Day Upper/Lower • Whey 1 scoop post-workout, Creatine 5g daily"></textarea>
-            </div>
-            <div style="grid-column: 1 / -1;">
-              <label>Daily Calorie & Macro Targets</label>
-              <input type="text" id="cMacroTargets" placeholder="e.g. 1,950 kcal • 140g Protein / 200g Carbs / 55g Fats">
-            </div>
+            <div id="weightChartSvg" style="width:100%; height:110px; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:12px;">Log 2+ weigh-ins to view trend graph</div>
           </div>
 
-          <div style="margin-top: 22px; display: flex; gap: 10px;">
-            <button class="cta-btn" id="saveClientBtn" onclick="submitClient()">Save Client</button>
-            <button class="back-btn" onclick="switchView('dashboard')">Cancel</button>
+          <div class="f-grid" style="margin-bottom: 12px;">
+            <div><label>Date</label><input type="date" id="ciDate"></div>
+            <div><label>Weight (kg) *</label><input type="number" step="0.1" id="ciWeight" placeholder="72.4"></div>
+            <div><label>Waist (in)</label><input type="number" step="0.1" id="ciWaist" placeholder="31.5"></div>
+            <div><label>Coach Note</label><input type="text" id="ciNotes" placeholder="Strength up, waist down"></div>
           </div>
+          <button class="btn-emerald" style="width:100%; justify-content:center; margin-bottom:16px;" onclick="saveDrawerCheckIn()">+ Log Weekly Check-In</button>
+
+          <div id="drCheckInHistory"></div>
+        </div>
+
+        <!-- TAB 4: RENEW CYCLE OR EDIT DETAILS -->
+        <div id="dr-renew" class="hidden">
+          <div class="form-card" style="margin-bottom:16px; border-color:var(--emerald);">
+            <h4 style="font-size:14px; font-weight:800; color:var(--emerald); margin-bottom:10px;">🔄 Start New Renewal Cycle</h4>
+            <div class="f-grid">
+              <div><label>Start Date</label><input type="date" id="rnStart"></div>
+              <div><label>Fee (₹)</label><input type="number" id="rnFee"></div>
+              <div><label>Sessions</label><input type="number" id="rnSessions" value="20"></div>
+              <div><label>Validity Days</label><input type="number" id="rnDays" value="30"></div>
+              <div>
+                <label>Source</label>
+                <select id="rnSource" onchange="document.getElementById('rnShare').value = this.value==='Own'?100:40">
+                  <option value="Gym PT">Gym PT (40%)</option>
+                  <option value="Own">Own Client (100%)</option>
+                </select>
+              </div>
+              <div><label>Your Share (%)</label><input type="number" id="rnShare"></div>
+              <div class="f-full">
+                <label>Payment Status</label>
+                <select id="rnPaid"><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
+              </div>
+            </div>
+            <button class="btn-emerald" style="width:100%; justify-content:center; margin-top:12px;" onclick="submitRenewalFromDrawer()">Confirm Renewal & Reset Sessions</button>
+          </div>
+
+          <h4 style="font-size:13px; font-weight:800; margin-bottom:10px; color:var(--text-secondary);">Edit Current Profile & Package</h4>
+          <div class="f-grid">
+            <div><label>Name</label><input type="text" id="edName"></div>
+            <div><label>Phone</label><input type="tel" id="edPhone"></div>
+            <div><label>Goal</label><input type="text" id="edGoal"></div>
+            <div><label>Diet</label><select id="edDiet"><option value="Veg">Veg</option><option value="Non-Veg">Non-Veg</option><option value="Eggetarian">Eggetarian</option></select></div>
+            <div><label>Sessions Done</label><input type="number" id="edDone"></div>
+            <div><label>Total Sessions</label><input type="number" id="edTotal"></div>
+            <div><label>Start Date</label><input type="date" id="edStart"></div>
+            <div><label>Validity Days</label><input type="number" id="edDays"></div>
+            <div><label>Fee (₹)</label><input type="number" id="edFee"></div>
+            <div><label>Your Share %</label><input type="number" id="edShare"></div>
+            <div class="f-full"><label>Injuries / Notes</label><input type="text" id="edInjuries"></div>
+          </div>
+          <button class="btn-sub" style="width:100%; margin-top:12px;" onclick="saveEditedClient()">Save Profile Edits</button>
         </div>
       </div>
     </div>
 
-    <!-- RENEW CYCLE MODAL -->
-    <div id="renewModal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <h3 style="font-size: 18px; font-weight: 800;">🔄 Renew Client Cycle</h3>
-        <p id="renewClientTitle" style="font-size: 13px; color: var(--text-muted); margin-top: 3px;"></p>
-        <div class="form-grid" style="margin-top: 14px;">
+    <!-- SLIDE-OVER DRAWER: ADD NEW CLIENT -->
+    <div id="addClientDrawer" class="drawer-backdrop hidden" onclick="if(event.target===this) closeDrawer('addClientDrawer')">
+      <div class="drawer-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="font-size: 20px; font-weight: 800;">Onboard New Client</h2>
+          <button class="icon-pill" onclick="closeDrawer('addClientDrawer')">✕</button>
+        </div>
+
+        <div class="f-grid">
+          <div><label>Client Name *</label><input type="text" id="ncName" placeholder="e.g. Ananya Das"></div>
+          <div><label>WhatsApp Number *</label><input type="tel" id="ncPhone" placeholder="9876543210"></div>
           <div>
-            <label>Source</label>
-            <select id="rSource" onchange="document.getElementById('rSharePct').value = this.value === 'Own' ? 100 : 40">
-              <option value="Gym PT">Gym PT (40%)</option>
-              <option value="Own">Own Client (100%)</option>
+            <label>Client Source *</label>
+            <select id="ncSource" onchange="document.getElementById('ncShare').value = this.value==='Own'?100:40">
+              <option value="Gym PT">Gym PT (40% Coach / 60% Gym)</option>
+              <option value="Own">Own Client (100% Coach)</option>
             </select>
           </div>
-          <div><label>Your Share (%)</label><input type="number" id="rSharePct"></div>
-          <div><label>Sessions</label><input type="number" id="rSessions" value="20"></div>
-          <div><label>Validity Days</label><input type="number" id="rDays" value="30"></div>
-          <div><label>New Start Date</label><input type="date" id="rStartDate"></div>
-          <div><label>Package Fee (₹)</label><input type="number" id="rFeeAmount"></div>
+          <div><label>Your Share (%) *</label><input type="number" id="ncShare" value="40"></div>
           <div>
-            <label>Fee Status</label>
-            <select id="rFeeStatus">
-              <option value="Paid">Paid</option>
-              <option value="Pending">Pending</option>
+            <label>Goal</label>
+            <select id="ncGoal">
+              <option value="Fat Loss">Fat Loss</option>
+              <option value="Muscle Gain">Muscle Gain</option>
+              <option value="Body Recomp">Body Recomp</option>
+              <option value="Strength">Strength</option>
+              <option value="Injury Rehab">Injury Rehab</option>
             </select>
           </div>
+          <div>
+            <label>Diet Preference</label>
+            <select id="ncDiet">
+              <option value="Veg">Vegetarian</option>
+              <option value="Non-Veg">Non-Vegetarian</option>
+              <option value="Eggetarian">Eggetarian</option>
+            </select>
+          </div>
+          <div><label>Sessions in Cycle *</label><input type="number" id="ncSessions" value="20"></div>
+          <div><label>Validity Days *</label><input type="number" id="ncDays" value="30"></div>
+          <div><label>Start Date *</label><input type="date" id="ncStart"></div>
+          <div><label>Package Fee (₹) *</label><input type="number" id="ncFee" placeholder="8000"></div>
+          <div class="f-full">
+            <label>Fee Payment Status</label>
+            <select id="ncPaid"><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
+          </div>
+          <div class="f-full"><label>Injuries / Medical Restrictions</label><input type="text" id="ncInjuries" placeholder="Leave blank if none"></div>
+          <div class="f-full"><label>Initial Workout & Supplement Plan</label><textarea id="ncWorkout" rows="3" placeholder="e.g. 4-Day Upper/Lower + Whey & Creatine"></textarea></div>
+          <div class="f-full"><label>Daily Macro Targets</label><input type="text" id="ncMacros" placeholder="e.g. 1,900 kcal • 135g Protein"></div>
         </div>
-        <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end;">
-          <button class="back-btn" onclick="closeModal('renewModal')">Cancel</button>
-          <button class="cta-btn" onclick="confirmRenewal()">Start New Cycle</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- CHECK-IN & PLAN MODAL -->
-    <div id="planModal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <h3 id="planModalTitle" style="font-size: 18px; font-weight: 800;">Client Plan & Check-Ins</h3>
-        <div id="planSummaryBox" style="background: var(--bg-subtle); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 13px; line-height: 1.5;"></div>
-
-        <h4 style="font-size: 14px; font-weight: 800; margin-top: 16px;">Log Weekly Check-In</h4>
-        <div class="form-grid" style="margin-top: 8px;">
-          <div><label>Date</label><input type="date" id="ciDate"></div>
-          <div><label>Weight (kg) *</label><input type="number" step="0.1" id="ciWeight" placeholder="74.5"></div>
-          <div><label>Waist (in)</label><input type="number" step="0.1" id="ciWaist" placeholder="32.0"></div>
-          <div><label>Notes</label><input type="text" id="ciNotes" placeholder="Energy good, strength up"></div>
-        </div>
-        <button class="cta-btn" style="margin-top: 12px; width: 100%;" onclick="submitCheckIn()">+ Save Check-In</button>
-
-        <h4 style="font-size: 14px; font-weight: 800; margin-top: 18px;">Recent Check-In History</h4>
-        <div id="ciHistoryList" style="margin-top: 6px;"></div>
-
-        <div style="margin-top: 16px; text-align: right;">
-          <button class="back-btn" onclick="closeModal('planModal')">Close</button>
-        </div>
+        <button class="btn-emerald" id="ncSaveBtn" style="width:100%; justify-content:center; padding:13px; margin-top:18px;" onclick="submitNewClient()">Enroll Client</button>
       </div>
     </div>
 
     <script>
-      // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL ON THE LINE BELOW:
+      // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
       const API_URL = "https://script.google.com/macros/s/AKfycbxVYZzgk1V1HbDXIYKA-zb28pgc4gn2iwnH-uou0V-ssqs-DyP5ZGr3bsXRoOPaC4pCzg/exec";
 
-      let clients = [];
-      let checkIns = [];
-      let currentPeriod = 'MONTH';
-      let currentFilter = 'ALL';
-      let editingRowIndex = null;
-      let activeModalClient = null;
+      let state = { clients: [], logs: [], checkIns: [], templates: [] };
+      let currentTab = 'today';
+      let rosterFilter = 'ALL';
+      let ledgerPeriod = 'MONTH';
+      let activeClientRow = null;
 
       function getTodayStr() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      document.getElementById('todayDateLabel').innerText =
+        new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }) +
+        ' • Renews at 20 sessions or 30 days';
+
+      if (localStorage.getItem('ss_theme') === 'light') {
+        document.body.classList.add('light');
+        document.getElementById('themeBtn').innerText = '🌙 Dark';
+      }
+
+      function toggleTheme() {
+        const isLight = document.body.classList.toggle('light');
+        localStorage.setItem('ss_theme', isLight ? 'light' : 'dark');
+        document.getElementById('themeBtn').innerText = isLight ? '🌙 Dark' : '☀️ Light';
       }
 
       async function callApi(payload) {
@@ -419,403 +650,542 @@
         return json.data;
       }
 
-      if (localStorage.getItem('ss_theme') === 'dark') {
-        document.body.classList.add('dark');
-        document.getElementById('themeBtn').innerText = '☀️ Light Mode';
-      }
-
-      function toggleTheme() {
-        const isDark = document.body.classList.toggle('dark');
-        localStorage.setItem('ss_theme', isDark ? 'dark' : 'light');
-        document.getElementById('themeBtn').innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-      }
-
-      function switchView(view) {
-        document.getElementById('view-dashboard').classList.add('hidden');
-        document.getElementById('view-form').classList.add('hidden');
-        document.getElementById('view-' + view).classList.remove('hidden');
+      function goTab(tab) {
+        currentTab = tab;
+        ['today', 'roster', 'templates', 'ledger'].forEach(t => {
+          document.getElementById('screen-' + t).classList.toggle('hidden', t !== tab);
+          document.getElementById('dt-' + t).classList.toggle('active', t === tab);
+          document.getElementById('bt-' + t).classList.toggle('active', t === tab);
+        });
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function setPeriod(p) {
-        currentPeriod = p;
-        document.getElementById('p-MONTH').classList.toggle('active', p === 'MONTH');
-        document.getElementById('p-ALL').classList.toggle('active', p === 'ALL');
-        renderDashboard();
-      }
-
-      function setFilter(f) {
-        currentFilter = f;
-        document.querySelectorAll('.pill').forEach(el => el.classList.remove('active'));
-        document.getElementById('f-' + f).classList.add('active');
-        renderDashboard();
-      }
-
-      function autoFillShare() {
-        const src = document.getElementById('cSource').value;
-        document.getElementById('cSharePct').value = src === 'Own' ? 100 : 40;
-      }
-
-      function closeModal(id) {
+      function closeDrawer(id) {
         document.getElementById(id).classList.add('hidden');
       }
 
-      // Initial Load
-      callApi({ action: 'getDashboard' })
-        .then(data => {
-          clients = data.clients || [];
-          checkIns = data.checkIns || [];
-          renderDashboard();
-        })
-        .catch(err => {
-          document.getElementById('clientList').innerHTML = `<div class="panel" style="color:#dc2626;">Error: ${err.message}</div>`;
-        });
-
-      function openNewClientForm() {
-        editingRowIndex = null;
-        document.getElementById('formHeading').innerText = 'Add New Client';
-        document.getElementById('saveClientBtn').innerText = 'Save Client';
-        document.getElementById('editSessionsWrap').classList.add('hidden');
-
-        ['cName', 'cPhone', 'cFeeAmount', 'cInjuries', 'cWorkoutSplit', 'cMacroTargets'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('cSource').value = 'Gym PT';
-        document.getElementById('cSharePct').value = 40;
-        document.getElementById('cTotalSessions').value = 20;
-        document.getElementById('cValidityDays').value = 30;
-        document.getElementById('cStartDate').value = getTodayStr();
-        document.getElementById('cFeeStatus').value = 'Paid';
-        switchView('form');
-      }
-
-      function openEditClientForm(rowIndex) {
-        const c = clients.find(x => x.rowIndex === rowIndex);
-        if (!c) return;
-        editingRowIndex = rowIndex;
-        document.getElementById('formHeading').innerText = `Edit Client (${c.name})`;
-        document.getElementById('saveClientBtn').innerText = 'Save Changes';
-        document.getElementById('editSessionsWrap').classList.remove('hidden');
-
-        document.getElementById('cName').value = c.name;
-        document.getElementById('cPhone').value = c.phone;
-        document.getElementById('cSource').value = c.source;
-        document.getElementById('cSharePct').value = c.sharePct;
-        document.getElementById('cGoal').value = c.goal;
-        document.getElementById('cDiet').value = c.diet;
-        document.getElementById('cTotalSessions').value = c.totalSessions;
-        document.getElementById('cValidityDays').value = c.validityDays;
-        document.getElementById('cStartDate').value = c.startDate;
-        document.getElementById('cFeeAmount').value = c.feeAmount;
-        document.getElementById('cFeeStatus').value = c.feeStatus;
-        document.getElementById('cSessionsDone').value = c.sessionsDone;
-        document.getElementById('cInjuries').value = c.injuries;
-        document.getElementById('cWorkoutSplit').value = c.workoutSplit;
-        document.getElementById('cMacroTargets').value = c.macroTargets;
-        switchView('form');
-      }
-
-      async function submitClient() {
-        const existing = editingRowIndex ? clients.find(x => x.rowIndex === editingRowIndex) : null;
-        const form = {
-          name: document.getElementById('cName').value.trim(),
-          phone: document.getElementById('cPhone').value.trim(),
-          source: document.getElementById('cSource').value,
-          sharePct: document.getElementById('cSharePct').value,
-          goal: document.getElementById('cGoal').value,
-          diet: document.getElementById('cDiet').value,
-          totalSessions: document.getElementById('cTotalSessions').value,
-          validityDays: document.getElementById('cValidityDays').value,
-          startDate: document.getElementById('cStartDate').value,
-          feeAmount: document.getElementById('cFeeAmount').value,
-          feeStatus: document.getElementById('cFeeStatus').value,
-          sessionsDone: editingRowIndex ? document.getElementById('cSessionsDone').value : 0,
-          cycleNum: existing ? existing.cycleNum : 1,
-          injuries: document.getElementById('cInjuries').value.trim(),
-          workoutSplit: document.getElementById('cWorkoutSplit').value.trim(),
-          macroTargets: document.getElementById('cMacroTargets').value.trim(),
-          status: 'Active'
-        };
-
-        if (!form.name || !form.startDate || !form.feeAmount) {
-          alert('Please fill in Name, Start Date, and Package Fee.');
-          return;
-        }
-
-        const btn = document.getElementById('saveClientBtn');
-        btn.disabled = true;
-        btn.innerText = 'Saving...';
-
-        try {
-          const data = editingRowIndex
-            ? await callApi({ action: 'updateClient', rowIndex: editingRowIndex, form })
-            : await callApi({ action: 'addClient', form });
-          clients = data.clients;
-          checkIns = data.checkIns;
-          renderDashboard();
-          switchView('dashboard');
-        } catch (err) {
-          alert('Error: ' + err.message);
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      function handleLogSession(rowIndex) {
-        const c = clients.find(x => x.rowIndex === rowIndex);
-        if (!c) return;
-        c.sessionsDone += 1;
-        renderDashboard();
-        callApi({ action: 'logSession', rowIndex, note: '' });
-      }
-
-      function openRenewModal(rowIndex) {
-        const c = clients.find(x => x.rowIndex === rowIndex);
-        if (!c) return;
-        activeModalClient = c;
-        document.getElementById('renewClientTitle').innerText = `Renewing ${c.name} (Starting Cycle #${c.cycleNum + 1})`;
-        document.getElementById('rSource').value = c.source;
-        document.getElementById('rSharePct').value = c.sharePct;
-        document.getElementById('rSessions').value = c.totalSessions;
-        document.getElementById('rDays').value = c.validityDays;
-        document.getElementById('rStartDate').value = getTodayStr();
-        document.getElementById('rFeeAmount').value = c.feeAmount;
-        document.getElementById('rFeeStatus').value = 'Paid';
-        document.getElementById('renewModal').classList.remove('hidden');
-      }
-
-      async function confirmRenewal() {
-        if (!activeModalClient) return;
-        const form = {
-          source: document.getElementById('rSource').value,
-          sharePct: document.getElementById('rSharePct').value,
-          totalSessions: document.getElementById('rSessions').value,
-          validityDays: document.getElementById('rDays').value,
-          startDate: document.getElementById('rStartDate').value,
-          feeAmount: document.getElementById('rFeeAmount').value,
-          feeStatus: document.getElementById('rFeeStatus').value
-        };
-        closeModal('renewModal');
-        const data = await callApi({ action: 'renewCycle', rowIndex: activeModalClient.rowIndex, form });
-        clients = data.clients;
-        renderDashboard();
-      }
-
-      function openPlanModal(rowIndex) {
-        const c = clients.find(x => x.rowIndex === rowIndex);
-        if (!c) return;
-        activeModalClient = c;
-        document.getElementById('planModalTitle').innerText = `${c.name} — Plan & Check-Ins`;
-        document.getElementById('planSummaryBox').innerHTML = `
-          <div><strong>Workout & Supplements:</strong> ${c.workoutSplit || 'Not set yet'}</div>
-          <div style="margin-top:4px;"><strong>Daily Macros:</strong> ${c.macroTargets || 'Not set yet'}</div>
-          ${c.injuries ? `<div style="margin-top:4px; color:#dc2626;"><strong>⚠️ Injury Note:</strong> ${c.injuries}</div>` : ''}
-        `;
-        document.getElementById('ciDate').value = getTodayStr();
-        document.getElementById('ciWeight').value = '';
-        document.getElementById('ciWaist').value = '';
-        document.getElementById('ciNotes').value = '';
-        renderClientCheckIns(c.id);
-        document.getElementById('planModal').classList.remove('hidden');
-      }
-
-      function renderClientCheckIns(clientId) {
-        const list = checkIns.filter(x => x.clientId === clientId);
-        const box = document.getElementById('ciHistoryList');
-        if (list.length === 0) {
-          box.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted);">No check-ins recorded yet.</div>';
-          return;
-        }
-        box.innerHTML = list.map((item, idx) => {
-          const prev = list[idx + 1];
-          const delta = prev ? (item.weight - prev.weight).toFixed(1) : null;
-          const deltaTag = delta !== null ? ` (${delta > 0 ? '+' : ''}${delta} kg)` : '';
-          return `<div class="ci-row"><span><b>${item.date}</b>: ${item.weight} kg${deltaTag} • Waist: ${item.waist || '—'}"</span><span style="color:var(--text-muted);">${item.notes}</span></div>`;
-        }).join('');
-      }
-
-      async function submitCheckIn() {
-        if (!activeModalClient) return;
-        const weight = document.getElementById('ciWeight').value;
-        if (!weight) { alert('Enter weight in kg'); return; }
-        const payload = {
-          date: document.getElementById('ciDate').value,
-          clientId: activeModalClient.id,
-          clientName: activeModalClient.name,
-          weight,
-          waist: document.getElementById('ciWaist').value,
-          notes: document.getElementById('ciNotes').value.trim()
-        };
-        const data = await callApi({ action: 'addCheckIn', checkIn: payload });
-        checkIns = data.checkIns;
-        renderClientCheckIns(activeModalClient.id);
-        document.getElementById('ciWeight').value = '';
-        document.getElementById('ciNotes').value = '';
-      }
-
-      function handleMarkPaid(rowIndex) {
-        const c = clients.find(x => x.rowIndex === rowIndex);
-        if (c) c.feeStatus = 'Paid';
-        renderDashboard();
-        callApi({ action: 'markFeePaid', rowIndex });
-      }
-
-      async function handleDeleteClient(rowIndex, name) {
-        if (confirm(`Remove client "${name}"?`)) {
-          const data = await callApi({ action: 'deleteClient', rowIndex });
-          clients = data.clients;
-          renderDashboard();
-        }
-      }
-
-      function buildWhatsAppLink(c, remSessions, remDays) {
-        let digits = String(c.phone || '').replace(/\D/g, '');
-        if (digits.length === 10) digits = '91' + digits;
-        const msg = (remSessions <= 0 || remDays <= 0)
-          ? `Hi ${c.name}, your current Set & Scoop coaching cycle (${c.sessionsDone}/${c.totalSessions} sessions, valid till ${c.expiryDate}) has completed. Let's renew your next cycle to keep your momentum going! 💪`
-          : `Hi ${c.name}, quick update from Coach Soumya (Set & Scoop): You have completed ${c.sessionsDone}/${c.totalSessions} sessions (${remSessions} left) with ${remDays} days remaining in this cycle (expires ${c.expiryDate}).`;
-        return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
-      }
-
-      function renderDashboard() {
+      function calcDaysLeft(expiryStr) {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const monthPrefix = getTodayStr().slice(0, 7);
+        const exp = new Date(expiryStr);
+        exp.setHours(0, 0, 0, 0);
+        return Math.round((exp - today) / (1000 * 60 * 60 * 24));
+      }
 
-        let gross = 0, netShare = 0, gymCut = 0, pendingFees = 0, renewalCount = 0;
-
-        clients.forEach(c => {
-          const remSessions = c.totalSessions - c.sessionsDone;
-          const exp = new Date(c.expiryDate);
-          exp.setHours(0, 0, 0, 0);
-          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
-          if (remSessions <= 2 || remDays <= 3) renewalCount++;
-
-          if (currentPeriod === 'MONTH' && (!c.startDate || !c.startDate.startsWith(monthPrefix))) return;
-
-          const coachAmt = Math.round(c.feeAmount * (c.sharePct / 100));
-          const gymAmt = c.feeAmount - coachAmt;
-
-          gross += c.feeAmount;
-          netShare += coachAmt;
-          gymCut += gymAmt;
-          if (c.feeStatus === 'Pending') pendingFees += c.feeAmount;
+      // Load Data
+      callApi({ action: 'getDashboard' })
+        .then(data => {
+          state = data;
+          renderAll();
+        })
+        .catch(err => {
+          document.getElementById('todayGrid').innerHTML = `<div class="form-card" style="color:var(--red);">Connection Error: ${err.message}</div>`;
         });
 
-        document.getElementById('statNetShare').innerText = '₹' + netShare;
-        document.getElementById('statGross').innerText = '₹' + gross;
-        document.getElementById('statGymCut').innerText = '₹' + gymCut;
-        document.getElementById('statPending').innerText = '₹' + pendingFees;
-        document.getElementById('statRenewals').innerText = renewalCount;
-
-        const search = document.getElementById('searchInput').value.trim().toLowerCase();
-        const srcFilter = document.getElementById('sourceFilter').value;
-
-        const filtered = clients.filter(c => {
-          if (srcFilter !== 'ALL' && c.source !== srcFilter) return false;
-          if (search && !`${c.name} ${c.goal} ${c.injuries} ${c.diet}`.toLowerCase().includes(search)) return false;
-
-          const remSessions = c.totalSessions - c.sessionsDone;
-          const exp = new Date(c.expiryDate);
-          exp.setHours(0, 0, 0, 0);
-          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
-          const needsRenewal = remSessions <= 2 || remDays <= 3;
-
-          if (currentFilter === 'RENEWAL') return needsRenewal;
-          if (currentFilter === 'FEE_PENDING') return c.feeStatus === 'Pending';
-          if (currentFilter === 'ACTIVE') return !needsRenewal;
-          return true;
-        });
-
-        const listEl = document.getElementById('clientList');
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="panel" style="text-align:center; color:var(--text-muted);">No matching clients found.</div>';
-          return;
+      function renderAll() {
+        renderToday();
+        renderRoster();
+        renderTemplates();
+        renderLedger();
+        if (activeClientRow) {
+          const stillExists = state.clients.find(c => c.rowIndex === activeClientRow);
+          if (stillExists) populateDrawer(stillExists);
         }
+      }
 
-        listEl.innerHTML = filtered.map(c => {
-          const remSessions = c.totalSessions - c.sessionsDone;
-          const exp = new Date(c.expiryDate);
-          exp.setHours(0, 0, 0, 0);
-          const remDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+      function buildClientCardHtml(c) {
+        const remSessions = c.totalSessions - c.sessionsDone;
+        const remDays = calcDaysLeft(c.expiryDate);
+        const pct = Math.min(100, Math.round((c.sessionsDone / c.totalSessions) * 100));
+        const circ = 2 * Math.PI * 23;
+        const offset = circ - (pct / 100) * circ;
 
-          const sessionPct = Math.min(100, Math.round((c.sessionsDone / c.totalSessions) * 100));
-          const coachEarn = Math.round(c.feeAmount * (c.sharePct / 100));
+        const isExpired = remSessions <= 0 || remDays <= 0;
+        const isSoon = !isExpired && (remSessions <= 2 || remDays <= 3);
+        const statusCls = isExpired ? 'urgent' : (isSoon ? 'soon' : '');
 
-          let cardBorder = '';
-          let barClass = '';
-          let alertHtml = '';
+        let statusText = `${remDays}d left • Expires ${c.expiryDate.slice(5)}`;
+        if (remSessions <= 0) statusText = `⚠️ All ${c.totalSessions} sessions completed`;
+        else if (remDays <= 0) statusText = `⚠️ Month expired (${remSessions} unused)`;
+        else if (isSoon) statusText = `⏰ ${remSessions} sess / ${remDays}d left`;
 
-          if (remSessions <= 0) {
-            cardBorder = 'b-urgent';
-            barClass = 'urgent';
-            alertHtml = `<div class="alert-banner alert-urgent"><span>⚠️ Renewal Due: All ${c.totalSessions}/${c.totalSessions} sessions completed!</span><button class="act-btn act-renew" onclick="openRenewModal(${c.rowIndex})">🔄 Renew Now</button></div>`;
-          } else if (remDays <= 0) {
-            cardBorder = 'b-urgent';
-            barClass = 'urgent';
-            alertHtml = `<div class="alert-banner alert-urgent"><span>⚠️ Renewal Due: Month validity expired (${remSessions} unused session(s))</span><button class="act-btn act-renew" onclick="openRenewModal(${c.rowIndex})">🔄 Renew Now</button></div>`;
-          } else if (remSessions <= 2 || remDays <= 3) {
-            cardBorder = 'b-soon';
-            barClass = 'warn';
-            alertHtml = `<div class="alert-banner alert-soon"><span>⏰ Renew Soon: ${remSessions} session(s) left • ${remDays} day(s) left</span><button class="act-btn act-session" onclick="openRenewModal(${c.rowIndex})">🔄 Pre-Renew</button></div>`;
-          }
+        const digits = String(c.phone || '').replace(/\D/g, '');
+        const waNum = digits.length === 10 ? '91' + digits : digits;
+        const waText = isExpired
+          ? `Hi ${c.name}, your Set & Scoop cycle (${c.sessionsDone}/${c.totalSessions} sessions) has ended. Ready to start your next cycle?`
+          : `Hi ${c.name}, Set & Scoop update: ${c.sessionsDone}/${c.totalSessions} sessions completed (${remSessions} left), valid till ${c.expiryDate}.`;
 
-          const srcTag = c.source === 'Own'
-            ? `<span class="tag tag-own">OWN (100%)</span>`
-            : `<span class="tag tag-gym">GYM PT (${c.sharePct}%)</span>`;
-
-          const injuryTag = c.injuries ? `<span class="tag tag-injury">⚠️ ${c.injuries}</span>` : '';
-          const safeName = c.name.replace(/'/g, "\\'");
-
-          return `
-            <div class="client-card ${cardBorder}">
-              <div class="cc-header">
-                <div class="cc-name-row">
-                  <span class="cc-name">${c.name}</span>
-                  ${srcTag}
-                  <span class="tag tag-goal">${c.goal} • ${c.diet}</span>
-                  ${injuryTag}
-                </div>
-                <span style="font-size:12px; font-weight:700; color:var(--text-muted);">Cycle #${c.cycleNum}</span>
+        return `
+          <div class="coach-card ${statusCls}">
+            <div class="cc-top" onclick="openClientDrawer(${c.rowIndex})">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 58 58">
+                  <circle class="ring-bg" cx="29" cy="29" r="23"></circle>
+                  <circle class="ring-fg ${statusCls}" cx="29" cy="29" r="23" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+                </svg>
+                <div class="ring-text">${c.sessionsDone}/${c.totalSessions}<small>SESS</small></div>
               </div>
-
-              <div class="cc-grid">
-                <div class="cc-cell">
-                  <small>Sessions (${remSessions} Left)</small>
-                  <div class="val">${c.sessionsDone} / ${c.totalSessions}</div>
-                  <div class="prog-bar-wrap"><div class="prog-bar-fill ${barClass}" style="width:${sessionPct}%"></div></div>
-                </div>
-                <div class="cc-cell">
-                  <small>Month Validity (${remDays}d Left)</small>
-                  <div class="val">${c.expiryDate}</div>
-                  <div style="font-size:11px; color:var(--text-muted);">Started ${c.startDate}</div>
-                </div>
-                <div class="cc-cell">
-                  <small>Package Fee</small>
-                  <div class="val">₹${c.feeAmount}</div>
-                  <div style="font-size:11px; font-weight:700; color:${c.feeStatus === 'Paid' ? 'var(--accent)' : '#dc2626'};">${c.feeStatus}</div>
-                </div>
-                <div class="cc-cell">
-                  <small>Your Net Share</small>
-                  <div class="val c-green">₹${coachEarn}</div>
-                  <div style="font-size:11px; color:var(--text-muted);">${c.source === 'Own' ? '100% Direct' : `Gym cut: ₹${c.feeAmount - coachEarn}`}</div>
-                </div>
-              </div>
-
-              ${alertHtml}
-
-              <div class="card-actions">
-                <button class="act-btn act-session" onclick="handleLogSession(${c.rowIndex})">✅ +1 Session Done</button>
-                <button class="act-btn act-plan" onclick="openPlanModal(${c.rowIndex})">📊 Plan & Check-In</button>
-                ${c.phone ? `<a class="act-btn act-wa" href="${buildWhatsAppLink(c, remSessions, remDays)}" target="_blank">💬 WhatsApp</a>` : ''}
-                ${c.feeStatus === 'Pending' ? `<button class="act-btn act-wa" onclick="handleMarkPaid(${c.rowIndex})">💰 Mark Paid</button>` : ''}
-                <div class="icon-group">
-                  <button class="act-icon" onclick="openRenewModal(${c.rowIndex})">🔄</button>
-                  <button class="act-icon" onclick="openEditClientForm(${c.rowIndex})">✏️ Edit</button>
-                  <button class="act-icon del" onclick="handleDeleteClient(${c.rowIndex}, '${safeName}')">🗑</button>
+              <div class="cc-meta">
+                <div class="cc-name">${c.name}</div>
+                <div class="badge-row">
+                  <span class="badge ${c.source === 'Own' ? 'b-emerald' : 'b-blue'}">${c.source === 'Own' ? 'OWN 100%' : 'GYM ' + c.sharePct + '%'}</span>
+                  <span class="badge b-muted">${c.goal}</span>
+                  ${c.feeStatus === 'Pending' ? '<span class="badge b-amber">FEE DUE</span>' : ''}
+                  ${c.injuries ? '<span class="badge b-red">INJURY</span>' : ''}
                 </div>
               </div>
             </div>
-          `;
-        }).join('');
+
+            <div class="cc-status-line">
+              <span>${statusText}</span>
+              <strong style="color:var(--emerald);">₹${Math.round(c.feeAmount * c.sharePct / 100)}</strong>
+            </div>
+
+            <div class="cc-footer">
+              ${isExpired
+                ? `<button class="btn-checkin renew" onclick="openClientDrawer(${c.rowIndex}, 'renew')">🔄 Renew Cycle</button>`
+                : `<button class="btn-checkin" onclick="quickLogSession(${c.rowIndex})">+1 Session</button>`}
+              <button class="btn-sub" onclick="openClientDrawer(${c.rowIndex})">Profile</button>
+              ${waNum ? `<a class="btn-sub" href="https://wa.me/${waNum}?text=${encodeURIComponent(waText)}" target="_blank">💬</a>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderToday() {
+        const todayStr = getTodayStr();
+        const monthPrefix = todayStr.slice(0, 7);
+
+        let gymCount = 0, ownCount = 0, renewalCount = 0, monthNet = 0, monthPending = 0;
+        const urgentList = [];
+
+        state.clients.forEach(c => {
+          if (c.source === 'Own') ownCount++; else gymCount++;
+          const remS = c.totalSessions - c.sessionsDone;
+          const remD = calcDaysLeft(c.expiryDate);
+          if (remS <= 2 || remD <= 3) {
+            renewalCount++;
+            urgentList.push(c);
+          }
+          if (c.startDate && c.startDate.startsWith(monthPrefix)) {
+            monthNet += Math.round(c.feeAmount * c.sharePct / 100);
+            if (c.feeStatus === 'Pending') monthPending += c.feeAmount;
+          }
+        });
+
+        const todayLogs = state.logs.filter(l => l.date === todayStr);
+
+        document.getElementById('kpiActive').innerText = state.clients.length;
+        document.getElementById('kpiSplitSub').innerText = `${gymCount} Gym • ${ownCount} Own`;
+        document.getElementById('kpiTrainedToday').innerText = todayLogs.length;
+        document.getElementById('kpiRenewals').innerText = renewalCount;
+        document.getElementById('kpiMonthNet').innerText = '₹' + monthNet;
+        document.getElementById('kpiMonthPending').innerText = `₹${monthPending} unpaid`;
+
+        const urgSec = document.getElementById('urgentSection');
+        if (urgentList.length > 0) {
+          urgSec.classList.remove('hidden');
+          document.getElementById('urgentGrid').innerHTML = urgentList.map(buildClientCardHtml).join('');
+        } else {
+          urgSec.classList.add('hidden');
+        }
+
+        const grid = document.getElementById('todayGrid');
+        grid.innerHTML = state.clients.length
+          ? state.clients.map(buildClientCardHtml).join('')
+          : '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No clients yet. Tap <b>+ Client</b> above to onboard your first client.</div>';
+
+        const feed = document.getElementById('todayLogsFeed');
+        feed.innerHTML = todayLogs.length
+          ? todayLogs.map(l => `<div class="list-row"><span>✅ <b>${l.clientName}</b> — Session ${l.sessionLabel}</span><span style="color:var(--text-secondary);">Cycle #${l.cycleNum}</span></div>`).join('')
+          : '<div style="font-size:13px; color:var(--text-secondary);">No sessions logged yet today.</div>';
+      }
+
+      function setRosterFilter(f) {
+        rosterFilter = f;
+        document.querySelectorAll('[id^="rf-"]').forEach(el => el.classList.remove('active'));
+        document.getElementById('rf-' + f).classList.add('active');
+        renderRoster();
+      }
+
+      function renderRoster() {
+        const q = document.getElementById('rosterSearch').value.trim().toLowerCase();
+        const filtered = state.clients.filter(c => {
+          if (rosterFilter === 'GYM' && c.source !== 'Gym PT') return false;
+          if (rosterFilter === 'OWN' && c.source !== 'Own') return false;
+          if (rosterFilter === 'UNPAID' && c.feeStatus !== 'Pending') return false;
+          if (rosterFilter === 'RENEW') {
+            const remS = c.totalSessions - c.sessionsDone;
+            const remD = calcDaysLeft(c.expiryDate);
+            if (remS > 2 && remD > 3) return false;
+          }
+          if (q && !`${c.name} ${c.goal} ${c.diet} ${c.injuries}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('rosterGrid').innerHTML = filtered.length
+          ? filtered.map(buildClientCardHtml).join('')
+          : '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No matching clients.</div>';
+      }
+
+      function renderTemplates() {
+        const grid = document.getElementById('templatesGrid');
+        if (!state.templates.length) {
+          grid.innerHTML = '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No saved templates yet. Create your go-to workout & macro protocols above.</div>';
+          return;
+        }
+        grid.innerHTML = state.templates.map(t => `
+          <div class="coach-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:16px;">${t.title}</strong>
+              <span class="badge b-emerald">${t.category}</span>
+            </div>
+            <div style="font-size:12.5px; color:var(--text-secondary); white-space:pre-line; background:var(--bg-elevated); padding:10px; border-radius:10px;">${t.workoutSplit}</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--emerald);">${t.macroTargets}</div>
+            <button class="btn-sub" style="color:var(--red);" onclick="removeTemplate(${t.rowIndex})">Delete Template</button>
+          </div>
+        `).join('');
+      }
+
+      function setLedgerPeriod(p) {
+        ledgerPeriod = p;
+        document.getElementById('lp-MONTH').classList.toggle('active', p === 'MONTH');
+        document.getElementById('lp-ALL').classList.toggle('active', p === 'ALL');
+        renderLedger();
+      }
+
+      function renderLedger() {
+        const monthPrefix = getTodayStr().slice(0, 7);
+        let net = 0, gross = 0, gym = 0, pending = 0;
+
+        state.clients.forEach(c => {
+          if (ledgerPeriod === 'MONTH' && (!c.startDate || !c.startDate.startsWith(monthPrefix))) return;
+          const earn = Math.round(c.feeAmount * c.sharePct / 100);
+          gross += c.feeAmount;
+          net += earn;
+          gym += (c.feeAmount - earn);
+          if (c.feeStatus === 'Pending') pending += c.feeAmount;
+        });
+
+        document.getElementById('ledNet').innerText = '₹' + net;
+        document.getElementById('ledGross').innerText = '₹' + gross;
+        document.getElementById('ledGym').innerText = '₹' + gym;
+        document.getElementById('ledPending').innerText = '₹' + pending;
+
+        const logsEl = document.getElementById('ledgerLogsList');
+        logsEl.innerHTML = state.logs.slice(0, 30).map(l => `
+          <div class="list-row">
+            <div><strong>${l.clientName}</strong> <span style="color:var(--text-secondary);">• Session ${l.sessionLabel} (Cycle #${l.cycleNum})</span></div>
+            <span style="font-weight:700; color:var(--emerald);">${l.date}</span>
+          </div>
+        `).join('') || '<div style="font-size:13px; color:var(--text-secondary);">No attendance records yet.</div>';
+      }
+
+      // ACTIONS
+      async function quickLogSession(rowIndex) {
+        const c = state.clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        c.sessionsDone += 1;
+        state.logs.unshift({
+          date: getTodayStr(),
+          clientId: c.id,
+          clientName: c.name,
+          cycleNum: c.cycleNum,
+          sessionLabel: `${c.sessionsDone} of ${c.totalSessions}`,
+          notes: ''
+        });
+        renderAll();
+        const fresh = await callApi({ action: 'logSession', rowIndex, note: '' });
+        state = fresh;
+        renderAll();
+      }
+
+      function openAddClientDrawer() {
+        ['ncName', 'ncPhone', 'ncFee', 'ncInjuries', 'ncWorkout', 'ncMacros'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('ncSource').value = 'Gym PT';
+        document.getElementById('ncShare').value = 40;
+        document.getElementById('ncSessions').value = 20;
+        document.getElementById('ncDays').value = 30;
+        document.getElementById('ncStart').value = getTodayStr();
+        document.getElementById('addClientDrawer').classList.remove('hidden');
+      }
+
+      async function submitNewClient() {
+        const form = {
+          name: document.getElementById('ncName').value.trim(),
+          phone: document.getElementById('ncPhone').value.trim(),
+          source: document.getElementById('ncSource').value,
+          sharePct: document.getElementById('ncShare').value,
+          goal: document.getElementById('ncGoal').value,
+          diet: document.getElementById('ncDiet').value,
+          totalSessions: document.getElementById('ncSessions').value,
+          validityDays: document.getElementById('ncDays').value,
+          startDate: document.getElementById('ncStart').value,
+          feeAmount: document.getElementById('ncFee').value,
+          feeStatus: document.getElementById('ncPaid').value,
+          injuries: document.getElementById('ncInjuries').value.trim(),
+          workoutSplit: document.getElementById('ncWorkout').value.trim(),
+          macroTargets: document.getElementById('ncMacros').value.trim()
+        };
+        if (!form.name || !form.startDate || !form.feeAmount) {
+          alert('Please enter Client Name, Start Date, and Package Fee.');
+          return;
+        }
+        const btn = document.getElementById('ncSaveBtn');
+        btn.disabled = true;
+        btn.innerText = 'Enrolling...';
+        try {
+          state = await callApi({ action: 'addClient', form });
+          closeDrawer('addClientDrawer');
+          renderAll();
+        } finally {
+          btn.disabled = false;
+          btn.innerText = 'Enroll Client';
+        }
+      }
+
+      // CLIENT PROFILE DRAWER
+      function openClientDrawer(rowIndex, startTab = 'overview') {
+        const c = state.clients.find(x => x.rowIndex === rowIndex);
+        if (!c) return;
+        activeClientRow = rowIndex;
+        populateDrawer(c);
+        switchDrawerTab(startTab);
+        document.getElementById('clientDrawer').classList.remove('hidden');
+      }
+
+      function switchDrawerTab(tab) {
+        ['overview', 'program', 'progress', 'renew'].forEach(t => {
+          document.getElementById('dr-' + t).classList.toggle('hidden', t !== tab);
+          document.getElementById('drt-' + t).classList.toggle('active', t === tab);
+        });
+      }
+
+      function populateDrawer(c) {
+        const remS = c.totalSessions - c.sessionsDone;
+        const remD = calcDaysLeft(c.expiryDate);
+        const net = Math.round(c.feeAmount * c.sharePct / 100);
+
+        document.getElementById('drClientName').innerText = c.name;
+        document.getElementById('drClientMeta').innerText = `${c.source} (${c.sharePct}%) • ${c.goal} • ${c.diet} • Cycle #${c.cycleNum}`;
+
+        document.getElementById('drOverviewStats').innerHTML = `
+          <div class="kpi-card"><small>Sessions</small><div class="num">${c.sessionsDone}/${c.totalSessions}</div><div class="sub">${remS} remaining</div></div>
+          <div class="kpi-card"><small>Expiry</small><div class="num" style="font-size:18px;">${c.expiryDate}</div><div class="sub">${remD} days left</div></div>
+          <div class="kpi-card"><small>Your Net Share</small><div class="num" style="color:var(--emerald);">₹${net}</div><div class="sub">Out of ₹${c.feeAmount}</div></div>
+          <div class="kpi-card"><small>Payment</small><div class="num" style="font-size:18px; color:${c.feeStatus==='Paid'?'var(--emerald)':'var(--amber)'};">${c.feeStatus}</div><div class="sub">Started ${c.startDate}</div></div>
+        `;
+
+        const injBox = document.getElementById('drInjuryBox');
+        if (c.injuries) {
+          injBox.classList.remove('hidden');
+          injBox.innerText = '⚠️ Injury / Medical Note: ' + c.injuries;
+        } else {
+          injBox.classList.add('hidden');
+        }
+
+        const digits = String(c.phone || '').replace(/\D/g, '');
+        const waNum = digits.length === 10 ? '91' + digits : digits;
+        const msg = `Hi ${c.name}, Set & Scoop Status: ${c.sessionsDone}/${c.totalSessions} sessions done (${remS} left), valid till ${c.expiryDate}.`;
+        document.getElementById('drWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+
+        const planMsg = `Hi ${c.name}, here is your updated Set & Scoop plan:\n\n🏋️ WORKOUT & SUPPLEMENTS:\n${c.workoutSplit || 'TBD'}\n\n🥗 DAILY MACROS:\n${c.macroTargets || 'TBD'}`;
+        document.getElementById('drSharePlanWa').href = `https://wa.me/${waNum}?text=${encodeURIComponent(planMsg)}`;
+
+        document.getElementById('drMarkPaidBtn').classList.toggle('hidden', c.feeStatus === 'Paid');
+
+        // Program tab
+        const sel = document.getElementById('drTemplateSelect');
+        sel.innerHTML = '<option value="">-- Choose a saved template --</option>' +
+          state.templates.map(t => `<option value="${t.rowIndex}">${t.title}</option>`).join('');
+        document.getElementById('drWorkoutInput').value = c.workoutSplit || '';
+        document.getElementById('drMacroInput').value = c.macroTargets || '';
+
+        // Progress tab
+        document.getElementById('ciDate').value = getTodayStr();
+        renderDrawerProgress(c.id);
+
+        // Renew & Edit tab
+        document.getElementById('rnStart').value = getTodayStr();
+        document.getElementById('rnFee').value = c.feeAmount;
+        document.getElementById('rnSessions').value = c.totalSessions;
+        document.getElementById('rnDays').value = c.validityDays;
+        document.getElementById('rnSource').value = c.source;
+        document.getElementById('rnShare').value = c.sharePct;
+
+        document.getElementById('edName').value = c.name;
+        document.getElementById('edPhone').value = c.phone;
+        document.getElementById('edGoal').value = c.goal;
+        document.getElementById('edDiet').value = c.diet;
+        document.getElementById('edDone').value = c.sessionsDone;
+        document.getElementById('edTotal').value = c.totalSessions;
+        document.getElementById('edStart').value = c.startDate;
+        document.getElementById('edDays').value = c.validityDays;
+        document.getElementById('edFee').value = c.feeAmount;
+        document.getElementById('edShare').value = c.sharePct;
+        document.getElementById('edInjuries').value = c.injuries;
+      }
+
+      function renderDrawerProgress(clientId) {
+        const list = state.checkIns.filter(x => x.clientId === clientId);
+        const histEl = document.getElementById('drCheckInHistory');
+        const chartEl = document.getElementById('weightChartSvg');
+        const deltaEl = document.getElementById('drWeightDelta');
+
+        if (list.length >= 2) {
+          const ordered = [...list].reverse();
+          const firstW = ordered[0].weight;
+          const lastW = ordered[ordered.length - 1].weight;
+          const diff = (lastW - firstW).toFixed(1);
+          deltaEl.innerText = `${diff > 0 ? '+' : ''}${diff} kg overall`;
+
+          const minW = Math.min(...ordered.map(x => x.weight)) - 0.5;
+          const maxW = Math.max(...ordered.map(x => x.weight)) + 0.5;
+          const span = (maxW - minW) || 1;
+          const pts = ordered.map((pt, i) => {
+            const x = 16 + (i / (ordered.length - 1)) * 268;
+            const y = 90 - ((pt.weight - minW) / span) * 70;
+            return `${x},${y}`;
+          }).join(' ');
+
+          const circles = ordered.map((pt, i) => {
+            const x = 16 + (i / (ordered.length - 1)) * 268;
+            const y = 90 - ((pt.weight - minW) / span) * 70;
+            return `<circle cx="${x}" cy="${y}" r="4" fill="var(--emerald)" />`;
+          }).join('');
+
+          chartEl.innerHTML = `<svg viewBox="0 0 300 105" style="width:100%; height:105px;">
+            <polyline fill="none" stroke="var(--emerald)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+            ${circles}
+          </svg>`;
+        } else {
+          deltaEl.innerText = '';
+          chartEl.innerHTML = 'Log 2+ weigh-ins to view trend graph';
+        }
+
+        histEl.innerHTML = list.map(item => `
+          <div class="list-row">
+            <div><strong>${item.date}</strong> • ${item.weight} kg ${item.waist ? `• ${item.waist}" waist` : ''}</div>
+            <span style="color:var(--text-secondary); font-size:12px;">${item.notes}</span>
+          </div>
+        `).join('') || '<div style="font-size:12.5px; color:var(--text-secondary);">No check-ins logged yet.</div>';
+      }
+
+      function applyTemplateToDrawer() {
+        const rowIdx = Number(document.getElementById('drTemplateSelect').value);
+        const tpl = state.templates.find(t => t.rowIndex === rowIdx);
+        if (!tpl) return;
+        document.getElementById('drWorkoutInput').value = tpl.workoutSplit;
+        document.getElementById('drMacroInput').value = tpl.macroTargets;
+      }
+
+      async function saveDrawerPlan() {
+        const w = document.getElementById('drWorkoutInput').value.trim();
+        const m = document.getElementById('drMacroInput').value.trim();
+        state = await callApi({ action: 'updateClientPlan', rowIndex: activeClientRow, workoutSplit: w, macroTargets: m });
+        renderAll();
+        alert('Client plan updated!');
+      }
+
+      async function saveDrawerCheckIn() {
+        const c = state.clients.find(x => x.rowIndex === activeClientRow);
+        const weight = document.getElementById('ciWeight').value;
+        if (!c || !weight) { alert('Enter weight in kg'); return; }
+        state = await callApi({
+          action: 'addCheckIn',
+          checkIn: {
+            date: document.getElementById('ciDate').value,
+            clientId: c.id,
+            clientName: c.name,
+            weight,
+            waist: document.getElementById('ciWaist').value,
+            notes: document.getElementById('ciNotes').value.trim()
+          }
+        });
+        document.getElementById('ciWeight').value = '';
+        document.getElementById('ciNotes').value = '';
+        renderAll();
+      }
+
+      async function submitRenewalFromDrawer() {
+        const form = {
+          startDate: document.getElementById('rnStart').value,
+          feeAmount: document.getElementById('rnFee').value,
+          totalSessions: document.getElementById('rnSessions').value,
+          validityDays: document.getElementById('rnDays').value,
+          source: document.getElementById('rnSource').value,
+          sharePct: document.getElementById('rnShare').value,
+          feeStatus: document.getElementById('rnPaid').value
+        };
+        state = await callApi({ action: 'renewCycle', rowIndex: activeClientRow, form });
+        closeDrawer('clientDrawer');
+        renderAll();
+      }
+
+      async function saveEditedClient() {
+        const c = state.clients.find(x => x.rowIndex === activeClientRow);
+        const form = {
+          name: document.getElementById('edName').value.trim(),
+          phone: document.getElementById('edPhone').value.trim(),
+          goal: document.getElementById('edGoal').value.trim(),
+          diet: document.getElementById('edDiet').value,
+          sessionsDone: document.getElementById('edDone').value,
+          totalSessions: document.getElementById('edTotal').value,
+          startDate: document.getElementById('edStart').value,
+          validityDays: document.getElementById('edDays').value,
+          feeAmount: document.getElementById('edFee').value,
+          sharePct: document.getElementById('edShare').value,
+          source: Number(document.getElementById('edShare').value) === 100 ? 'Own' : 'Gym PT',
+          injuries: document.getElementById('edInjuries').value.trim(),
+          feeStatus: c.feeStatus,
+          cycleNum: c.cycleNum,
+          workoutSplit: c.workoutSplit,
+          macroTargets: c.macroTargets,
+          status: 'Active'
+        };
+        state = await callApi({ action: 'updateClient', rowIndex: activeClientRow, form });
+        closeDrawer('clientDrawer');
+        renderAll();
+      }
+
+      async function logSessionFromDrawer() {
+        await quickLogSession(activeClientRow);
+      }
+
+      async function markPaidFromDrawer() {
+        const c = state.clients.find(x => x.rowIndex === activeClientRow);
+        if (c) c.feeStatus = 'Paid';
+        renderAll();
+        await callApi({ action: 'markFeePaid', rowIndex: activeClientRow });
+      }
+
+      async function deleteFromDrawer() {
+        const c = state.clients.find(x => x.rowIndex === activeClientRow);
+        if (c && confirm(`Remove ${c.name} permanently?`)) {
+          state = await callApi({ action: 'deleteClient', rowIndex: activeClientRow });
+          closeDrawer('clientDrawer');
+          renderAll();
+        }
+      }
+
+      async function saveNewTemplate() {
+        const tpl = {
+          title: document.getElementById('tplTitle').value.trim(),
+          category: document.getElementById('tplCat').value,
+          workoutSplit: document.getElementById('tplWorkout').value.trim(),
+          macroTargets: document.getElementById('tplMacros').value.trim()
+        };
+        if (!tpl.title || !tpl.workoutSplit) { alert('Enter template title and workout details.'); return; }
+        state = await callApi({ action: 'addTemplate', template: tpl });
+        ['tplTitle', 'tplWorkout', 'tplMacros'].forEach(id => document.getElementById(id).value = '');
+        renderAll();
+      }
+
+      async function removeTemplate(rowIndex) {
+        if (confirm('Delete this template?')) {
+          state = await callApi({ action: 'deleteTemplate', rowIndex });
+          renderAll();
+        }
       }
     </script>
   </body>
