@@ -671,9 +671,12 @@
         <!-- TAB 2: WORKOUT, SUPPLEMENTS & BUILT-IN MACRO CALCULATOR -->
         <div id="dr-program" class="hidden">
           <div class="calc-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
               <strong style="font-size:12.5px; color:var(--emerald);">⚡ Clinical TDEE & Macro Calculator</strong>
-              <button class="t-tag picked" onclick="applyCalculatedMacros()">Use Targets ↓</button>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="t-tag picked" id="useTargetsBtn" onclick="applyCalculatedMacros()">Use Targets ↓</button>
+                <button type="button" class="t-tag" onclick="sendTargetsToDietBuilder()">🥗 Build AI Diet →</button>
+              </div>
             </div>
             <div class="f-grid-3" style="gap:8px;">
               <div>
