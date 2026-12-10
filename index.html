@@ -7,6 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Set & Scoop">
     <title>Set & Scoop — Performance Coaching</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
@@ -469,19 +470,82 @@
         <div class="floor-grid" id="rosterGrid"></div>
       </section>
 
-      <!-- SCREEN 3: PROGRAMS & TEMPLATES -->
+      <!-- SCREEN 3: PROGRAMS, VARIED DIET BUILDER & WATERMARKED PDF -->
       <section id="screen-templates" class="hidden">
         <div class="section-head">
           <div>
-            <h1 class="section-title">Workout & Nutrition Templates</h1>
-            <p class="section-desc">Saved templates automatically appear as recommendations during client onboarding</p>
+            <h1 class="section-title">Diet Chart & Program Studio</h1>
+            <p class="section-desc">Generate varied Indian meal plans, edit any meal, or export watermarked PDFs to WhatsApp</p>
+          </div>
+        </div>
+
+        <!-- VARIED & EDITABLE INDIAN DIET CHART BUILDER -->
+        <div class="smart-box" style="margin-bottom: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <strong style="font-size:15px; color:var(--emerald-bright);">🥗 Dynamic Indian Diet Builder & PDF Studio</strong>
+              <p style="font-size:12px; color:var(--text-secondary);">Generates fresh meal varieties every click • Edit any meal • Export watermarked PDF</p>
+            </div>
+            <button type="button" class="btn-emerald" style="height:34px; font-size:12.5px;" onclick="generateVariedIndianDiet()">🎲 Generate Fresh Chart</button>
+          </div>
+
+          <div class="f-grid" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:10px;">
+            <div>
+              <label>For Client (Optional)</label>
+              <select id="dgClientSelect" onchange="recalcDietTotals()">
+                <option value="">General / Template</option>
+              </select>
+            </div>
+            <div><label>Target Calories</label><input type="number" id="dgKcal" value="1500" step="50"></div>
+            <div><label>Target Protein (g)</label><input type="number" id="dgPro" value="95" step="5"></div>
+            <div>
+              <label>Diet Type</label>
+              <select id="dgDiet">
+                <option value="Veg">Vegetarian</option>
+                <option value="Non-Veg">Non-Vegetarian</option>
+                <option value="Eggetarian">Eggetarian</option>
+              </select>
+            </div>
+            <div>
+              <label>Goal</label>
+              <select id="dgGoal">
+                <option value="Fat Loss">Fat Loss</option>
+                <option value="Body Recomp">Body Recomp</option>
+                <option value="Muscle Gain">Muscle Gain</option>
+                <option value="Strength">Strength</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- EDITABLE MEAL-BY-MEAL EDITOR -->
+          <div id="dgPreviewWrap" class="suggest-tpl-card hidden" style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong id="dgPreviewHeading" style="font-size:13.5px; color:var(--emerald);">Editable Diet Chart</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="t-tag" onclick="generateVariedIndianDiet()">🔄 Shuffle Meals</button>
+                <button type="button" class="t-tag" onclick="addCustomMealRow()">+ Add Meal</button>
+                <button type="button" class="t-tag picked" onclick="applyGeneratedDietToTemplate()">Save as Template ↓</button>
+              </div>
+            </div>
+
+            <p style="font-size:11px; color:var(--text-secondary); margin-bottom:8px;">✏️ Tap any meal slot, food item, calories, or protein number below to edit directly:</p>
+            <div id="dgMealsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <div id="dgTotalBar" style="font-size:12.5px; font-weight:800; color:var(--emerald);"></div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button type="button" class="btn-sub" id="dgCopyBtn" onclick="copyGeneratedDiet()">📋 Copy Text</button>
+                <button type="button" class="btn-sub" onclick="exportDietPdf('download')">📄 Download PDF</button>
+                <button type="button" class="btn-emerald" id="dgWaPdfBtn" onclick="exportDietPdf('whatsapp')">📲 Share PDF on WhatsApp</button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="form-card" style="margin-bottom: 22px;">
-          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">+ Create New Protocol Template</h3>
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">+ Save Protocol Template to Library</h3>
           <div class="f-grid">
-            <div><label>Template Name *</label><input type="text" id="tplTitle" placeholder="e.g. Veg Fat Loss 1800 kcal + Whey/Creatine"></div>
+            <div><label>Template Name *</label><input type="text" id="tplTitle" placeholder="e.g. Veg Fat Loss 1500 kcal + Whey/Creatine"></div>
             <div>
               <label>Category</label>
               <select id="tplCat">
@@ -491,8 +555,8 @@
                 <option value="Recomp">Body Recomp</option>
               </select>
             </div>
-            <div class="f-full"><label>Workout Split & Supplement Stack *</label><textarea id="tplWorkout" rows="3" placeholder="Day 1: Upper Push | Day 2: Lower | Day 3: Upper Pull | Day 4: Full Body&#10;Supplements: Whey 1 scoop post-workout, Creatine 5g, Omega-3"></textarea></div>
-            <div class="f-full"><label>Daily Calorie & Macro Targets *</label><input type="text" id="tplMacros" placeholder="1,850 kcal • 140g Protein / 185g Carbs / 55g Fats"></div>
+            <div class="f-full"><label>Workout Split / Diet Details *</label><textarea id="tplWorkout" rows="3" placeholder="Day 1: Upper Push | Day 2: Lower | Day 3: Upper Pull | Day 4: Full Body&#10;Supplements: Whey 1 scoop post-workout, Creatine 5g, Omega-3"></textarea></div>
+            <div class="f-full"><label>Daily Calorie & Macro Targets *</label><input type="text" id="tplMacros" placeholder="1,500 kcal • 95g Protein / 155g Carbs / 45g Fats"></div>
           </div>
           <button class="btn-emerald" style="margin-top: 14px;" onclick="saveNewTemplate()">Save Template</button>
         </div>
@@ -1003,6 +1067,7 @@
         renderToday();
         renderRoster();
         renderTemplates();
+        populateDietClientDropdown();
         renderLedger();
         if (!document.getElementById('directoryDrawer').classList.contains('hidden')) {
           renderDirectoryList();
@@ -1245,7 +1310,7 @@
       function renderTemplates() {
         const grid = document.getElementById('templatesGrid');
         if (!state.templates.length) {
-          grid.innerHTML = '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No saved templates yet. Create your go-to workout & macro protocols above.</div>';
+          grid.innerHTML = '<div class="form-card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No saved templates yet. Generate a diet chart above or create a workout protocol to save it here.</div>';
           return;
         }
         grid.innerHTML = state.templates.map(t => `
@@ -1883,6 +1948,342 @@
         if (confirm('Delete this template?')) {
           state = await callApi({ action: 'deleteTemplate', rowIndex });
           renderAll();
+        }
+      }
+
+      // VARIED & EDITABLE INDIAN DIET BUILDER + WATERMARKED PDF GENERATOR
+      let currentDietPlan = { clientName: '', diet: 'Veg', goal: 'Fat Loss', meals: [] };
+
+      const INDIAN_MEAL_POOLS = {
+        Veg: {
+          Morning: [
+            { food: 'Warm water + lemon + 5 soaked almonds + 1 walnut', kcal: 70, pro: 3, carb: 3, fat: 5 },
+            { food: 'Jeera water + 5 almonds + 2 soaked figs (anjeer)', kcal: 85, pro: 2, carb: 10, fat: 4 },
+            { food: 'Green tea / black coffee + 6 soaked almonds', kcal: 50, pro: 2, carb: 2, fat: 4 }
+          ],
+          Breakfast: [
+            { food: 'Oats (45g) + 150g low-fat curd + 1 tsp chia seeds', kcal: 345, pro: 16, carb: 42, fat: 9 },
+            { food: '2 Besan chilla (70g besan) + 100g low-fat curd + mint chutney', kcal: 330, pro: 19, carb: 41, fat: 8 },
+            { food: 'Vegetable poha (60g dry) + 150g Greek yogurt / hung curd', kcal: 340, pro: 15, carb: 48, fat: 7 },
+            { food: '2 Moong dal chilla (75g dal) + 50g grated paneer stuffing', kcal: 365, pro: 22, carb: 38, fat: 11 }
+          ],
+          MidSnack: [
+            { food: 'Roasted chana (30g)', kcal: 115, pro: 6, carb: 18, fat: 2 },
+            { food: '1 medium apple / guava + 10g pumpkin seeds', kcal: 125, pro: 4, carb: 18, fat: 5 },
+            { food: 'Buttermilk (250ml chaas) + 20g roasted makhana', kcal: 120, pro: 5, carb: 18, fat: 3 }
+          ],
+          Lunch: [
+            { food: '1-2 roti + 1 cup dal + 80g low-fat paneer bhurji + cucumber salad', kcal: 460, pro: 27, carb: 48, fat: 15 },
+            { food: '1 cup steamed rice + 1 cup rajma / chole + 100g dahi + salad', kcal: 470, pro: 21, carb: 68, fat: 9 },
+            { food: '2 jowar / wheat roti + 1 cup dal tadka + 80g grilled tofu + salad', kcal: 445, pro: 25, carb: 50, fat: 13 }
+          ],
+          EveningSnack: [
+            { food: 'Sprouts chaat salad (150g) with lemon & tomato', kcal: 150, pro: 10, carb: 25, fat: 1 },
+            { food: '1 scoop whey protein in water + 1 small banana', kcal: 210, pro: 25, carb: 22, fat: 2 },
+            { food: 'Boiled sweet potato (120g) + 25g roasted chana', kcal: 195, pro: 7, carb: 38, fat: 2 }
+          ],
+          Dinner: [
+            { food: '45g soya chunks (dry weight) + 1 roti + mixed veg sabzi', kcal: 340, pro: 27, carb: 42, fat: 5 },
+            { food: '90g grilled paneer tikka + 1 roti + sautéed broccoli & beans', kcal: 360, pro: 23, carb: 30, fat: 15 },
+            { food: '50g soya granules bhurji + 1 bowl dal + 1 small roti', kcal: 375, pro: 31, carb: 45, fat: 6 }
+          ],
+          Bedtime: [
+            { food: '150ml warm low-fat milk + pinch of turmeric', kcal: 90, pro: 5, carb: 8, fat: 3 },
+            { food: '150ml low-fat milk (unsweetened)', kcal: 90, pro: 5, carb: 8, fat: 3 },
+            { food: 'Chamomile tea / warm water (if dinner was late)', kcal: 10, pro: 0, carb: 2, fat: 0 }
+          ]
+        },
+        'Non-Veg': {
+          Morning: [
+            { food: 'Warm water + lemon + 5 soaked almonds', kcal: 50, pro: 2, carb: 2, fat: 4 },
+            { food: 'Black coffee / green tea + 5 almonds + 1 walnut', kcal: 70, pro: 3, carb: 3, fat: 5 }
+          ],
+          Breakfast: [
+            { food: '4 egg whites + 1 whole egg omelette + 2 brown bread toast', kcal: 305, pro: 26, carb: 29, fat: 8 },
+            { food: '4 egg bhurji (3 whites + 1 whole) + 2 multigrain roti', kcal: 340, pro: 25, carb: 38, fat: 9 },
+            { food: 'Oats (40g) + 3 boiled egg whites + 1 whole egg', kcal: 315, pro: 24, carb: 30, fat: 8 }
+          ],
+          MidSnack: [
+            { food: '1 whole boiled egg + cucumber slices', kcal: 80, pro: 6, carb: 2, fat: 5 },
+            { food: '2 boiled egg whites + 1 seasonal fruit', kcal: 105, pro: 8, carb: 15, fat: 1 }
+          ],
+          Lunch: [
+            { food: '1-2 roti + 150g grilled chicken breast + green salad', kcal: 440, pro: 48, carb: 32, fat: 8 },
+            { food: '1 cup rice + 150g home-style chicken curry (low oil) + salad', kcal: 475, pro: 45, carb: 48, fat: 9 },
+            { food: '2 roti + 160g grilled fish / chicken + 1 small bowl dal', kcal: 465, pro: 46, carb: 42, fat: 9 }
+          ],
+          EveningSnack: [
+            { food: 'Roasted chana (25g) + black tea / coffee', kcal: 95, pro: 5, carb: 15, fat: 2 },
+            { food: '1 scoop whey protein in water + 15g roasted makhana', kcal: 175, pro: 25, carb: 13, fat: 2 },
+            { food: 'Sprouts & boiled egg white salad (100g)', kcal: 120, pro: 12, carb: 14, fat: 1 }
+          ],
+          Dinner: [
+            { food: '140g grilled fish / chicken breast + 1 roti + stir-fried veggies', kcal: 390, pro: 40, carb: 28, fat: 9 },
+            { food: '150g tandoori chicken + 1 roti + mint chutney & salad', kcal: 400, pro: 42, carb: 26, fat: 10 },
+            { food: '4 egg whites + 1 whole egg curry + 1-2 roti + sabzi', kcal: 365, pro: 28, carb: 36, fat: 10 }
+          ],
+          Bedtime: [
+            { food: '150ml low-fat milk', kcal: 90, pro: 5, carb: 8, fat: 3 },
+            { food: '100g low-fat curd / warm turmeric milk (150ml)', kcal: 90, pro: 5, carb: 8, fat: 3 }
+          ]
+        },
+        Eggetarian: {
+          Morning: [
+            { food: 'Warm water + lemon + 5 soaked almonds + 1 walnut', kcal: 70, pro: 3, carb: 3, fat: 5 }
+          ],
+          Breakfast: [
+            { food: '4 egg whites + 1 whole egg + 2 brown bread', kcal: 305, pro: 26, carb: 29, fat: 8 },
+            { food: '2 besan chilla + 3 boiled egg whites', kcal: 310, pro: 25, carb: 32, fat: 6 }
+          ],
+          MidSnack: [
+            { food: 'Roasted chana (30g)', kcal: 115, pro: 6, carb: 18, fat: 2 },
+            { food: '1 boiled egg + 1 small fruit', kcal: 130, pro: 7, carb: 15, fat: 5 }
+          ],
+          Lunch: [
+            { food: '1-2 roti + 1 cup dal + 75g low-fat paneer + salad', kcal: 445, pro: 26, carb: 46, fat: 14 },
+            { food: '1 cup rice + 1 cup dal + 4 egg whites bhurji + salad', kcal: 430, pro: 28, carb: 56, fat: 5 }
+          ],
+          EveningSnack: [
+            { food: 'Sprouts salad (150g) with lemon', kcal: 150, pro: 10, carb: 25, fat: 1 },
+            { food: '1 scoop whey protein + 1 small apple', kcal: 190, pro: 25, carb: 18, fat: 2 }
+          ],
+          Dinner: [
+            { food: '45g soya chunks (dry weight) + 1 roti + veg sabzi', kcal: 340, pro: 27, carb: 42, fat: 5 },
+            { food: '4 egg whites + 1 whole egg omelette + 1-2 roti + sabzi', kcal: 350, pro: 27, carb: 34, fat: 10 }
+          ],
+          Bedtime: [
+            { food: '150ml low-fat milk', kcal: 90, pro: 5, carb: 8, fat: 3 }
+          ]
+        }
+      };
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function populateDietClientDropdown() {
+        const sel = document.getElementById('dgClientSelect');
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">General / Template</option>' +
+          state.clients.map(c => `<option value="${c.name}">${c.name} (${c.diet} • ${c.goal})</option>`).join('');
+        if (prev) sel.value = prev;
+      }
+
+      function generateVariedIndianDiet() {
+        populateDietClientDropdown();
+        const targetKcal = Math.max(1100, Number(document.getElementById('dgKcal').value) || 1500);
+        const targetPro = Math.max(50, Number(document.getElementById('dgPro').value) || 95);
+        const diet = document.getElementById('dgDiet').value;
+        const goal = document.getElementById('dgGoal').value;
+        const clientName = document.getElementById('dgClientSelect').value;
+
+        const pool = INDIAN_MEAL_POOLS[diet] || INDIAN_MEAL_POOLS.Veg;
+        const slots = ['Morning', 'Breakfast', 'MidSnack', 'Lunch', 'EveningSnack', 'Dinner', 'Bedtime'];
+        const slotLabels = {
+          Morning: 'Morning', Breakfast: 'Breakfast', MidSnack: 'Mid Snack',
+          Lunch: 'Lunch', EveningSnack: 'Evening Snack', Dinner: 'Dinner', Bedtime: 'Bedtime'
+        };
+
+        let meals = slots.map(s => {
+          const item = pickRandom(pool[s]);
+          return { slot: slotLabels[s], food: item.food, kcal: item.kcal, pro: item.pro, carb: item.carb, fat: item.fat };
+        });
+
+        const rawKcal = meals.reduce((a, b) => a + b.kcal, 0);
+        const rawPro = meals.reduce((a, b) => a + b.pro, 0);
+        const kcalScale = targetKcal / (rawKcal || 1500);
+        const proScale = targetPro / (rawPro || 95);
+
+        meals = meals.map((m, idx) => {
+          if (idx === 0 || idx === 6) return m;
+          return {
+            ...m,
+            kcal: Math.round((m.kcal * kcalScale) / 5) * 5,
+            pro: Math.max(1, Math.round(m.pro * proScale)),
+            carb: Math.max(1, Math.round(m.carb * kcalScale)),
+            fat: Math.max(1, Math.round(m.fat * kcalScale))
+          };
+        });
+
+        currentDietPlan = { clientName, diet, goal, meals };
+        renderEditableDietList();
+        document.getElementById('dgPreviewWrap').classList.remove('hidden');
+      }
+
+      function renderEditableDietList() {
+        const listEl = document.getElementById('dgMealsList');
+        listEl.innerHTML = currentDietPlan.meals.map((m, idx) => `
+          <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:11px; padding:9px 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <input type="text" value="${m.slot}" onchange="updateMealField(${idx}, 'slot', this.value)" style="font-weight:800; color:var(--emerald); padding:4px 8px; font-size:12px; width:130px;">
+              <div style="display:flex; align-items:center; gap:5px;">
+                <input type="number" value="${m.kcal}" onchange="updateMealField(${idx}, 'kcal', Number(this.value))" style="width:68px; padding:4px 6px; font-size:12px; text-align:right;">
+                <span style="font-size:11px; color:var(--text-secondary);">kcal</span>
+                <input type="number" value="${m.pro}" onchange="updateMealField(${idx}, 'pro', Number(this.value))" style="width:54px; padding:4px 6px; font-size:12px; text-align:right;">
+                <span style="font-size:11px; color:var(--text-secondary);">g P</span>
+                <button type="button" onclick="removeMealRow(${idx})" style="background:none; border:none; color:var(--red); cursor:pointer; font-weight:800; padding:0 4px;">✕</button>
+              </div>
+            </div>
+            <input type="text" value="${m.food.replace(/"/g, '&quot;')}" onchange="updateMealField(${idx}, 'food', this.value)" style="font-size:13px; padding:6px 9px;">
+          </div>
+        `).join('');
+
+        recalcDietTotals();
+      }
+
+      function updateMealField(idx, field, val) {
+        currentDietPlan.meals[idx][field] = val;
+        if (field === 'kcal') {
+          currentDietPlan.meals[idx].carb = Math.round((val * 0.45) / 4);
+          currentDietPlan.meals[idx].fat = Math.round((val * 0.25) / 9);
+        }
+        recalcDietTotals();
+      }
+
+      function addCustomMealRow() {
+        currentDietPlan.meals.push({ slot: 'Extra Meal', food: 'Enter meal items...', kcal: 150, pro: 10, carb: 15, fat: 4 });
+        renderEditableDietList();
+      }
+
+      function removeMealRow(idx) {
+        currentDietPlan.meals.splice(idx, 1);
+        renderEditableDietList();
+      }
+
+      function recalcDietTotals() {
+        if (!currentDietPlan.meals.length) return;
+        const totKcal = currentDietPlan.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
+        const totPro = currentDietPlan.meals.reduce((s, m) => s + (Number(m.pro) || 0), 0);
+        const totCarb = currentDietPlan.meals.reduce((s, m) => s + (Number(m.carb) || 0), 0);
+        const totFat = currentDietPlan.meals.reduce((s, m) => s + (Number(m.fat) || 0), 0);
+
+        currentDietPlan.totKcal = totKcal;
+        currentDietPlan.totPro = totPro;
+        currentDietPlan.totCarb = totCarb;
+        currentDietPlan.totFat = totFat;
+
+        const who = document.getElementById('dgClientSelect').value;
+        currentDietPlan.clientName = who;
+        document.getElementById('dgPreviewHeading').innerText = `${who ? who + ' — ' : ''}${currentDietPlan.diet} ${currentDietPlan.goal} Plan`;
+        document.getElementById('dgTotalBar').innerText = `Total: ~${totKcal} kcal • Protein: ~${totPro}g • Carbs: ~${totCarb}g • Fats: ~${totFat}g`;
+      }
+
+      function formatDietChartText() {
+        return currentDietPlan.meals.map(m => `• ${m.slot}: ${m.food} (${m.kcal} kcal | ${m.pro}g P)`).join('\n');
+      }
+
+      function applyGeneratedDietToTemplate() {
+        recalcDietTotals();
+        const d = currentDietPlan;
+        document.getElementById('tplTitle').value = `${d.diet} ${d.goal} (${d.totKcal} kcal • ${d.totPro}g P)`;
+        document.getElementById('tplCat').value = d.goal === 'Body Recomp' ? 'Recomp' : d.goal;
+        document.getElementById('tplWorkout').value = `${d.diet} ${d.goal} Diet Plan:\n` + formatDietChartText();
+        document.getElementById('tplMacros').value = `~${d.totKcal} kcal • ${d.totPro}g Protein / ${d.totCarb}g Carbs / ${d.totFat}g Fats`;
+      }
+
+      function copyGeneratedDiet() {
+        recalcDietTotals();
+        const d = currentDietPlan;
+        const header = d.clientName ? `CLIENT: ${d.clientName.toUpperCase()}\n` : '';
+        const text = `SET & SCOOP — ${d.diet.toUpperCase()} ${d.goal.toUpperCase()} DIET PLAN\n${header}----------------------------------------\n${formatDietChartText()}\n----------------------------------------\nTotal: ~${d.totKcal} kcal | Protein: ~${d.totPro}g | Carbs: ~${d.totCarb}g | Fats: ~${d.totFat}g`;
+        navigator.clipboard.writeText(text);
+        const btn = document.getElementById('dgCopyBtn');
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => btn.innerText = '📋 Copy Text', 2000);
+      }
+
+      async function exportDietPdf(mode) {
+        if (typeof html2pdf === 'undefined') {
+          alert('PDF engine still loading—please try again in 2 seconds.');
+          return;
+        }
+        recalcDietTotals();
+        const d = currentDietPlan;
+        const clientLabel = d.clientName || 'Client';
+        const fileName = `SetAndScoop_${clientLabel.replace(/\s+/g, '_')}_DietPlan.pdf`;
+
+        const pdfContainer = document.createElement('div');
+        pdfContainer.style.cssText = 'position:relative; width:750px; padding:34px 38px; background:#ffffff; color:#111815; font-family:Plus Jakarta Sans, Arial, sans-serif; overflow:hidden;';
+
+        pdfContainer.innerHTML = `
+          <!-- DIAGONAL BRAND WATERMARK -->
+          <div style="position:absolute; top:48%; left:50%; transform:translate(-50%, -50%) rotate(-34deg); font-size:74px; font-weight:800; letter-spacing:6px; color:rgba(5, 150, 105, 0.08); white-space:nowrap; pointer-events:none; user-select:none; z-index:0;">
+            SET &amp; SCOOP
+          </div>
+
+          <div style="position:relative; z-index:1;">
+            <!-- HEADER -->
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid #059669; padding-bottom:14px; margin-bottom:18px;">
+              <div>
+                <div style="font-size:24px; font-weight:800; letter-spacing:-0.5px; color:#0a0d0c;">SET <span style="color:#059669;">&amp;</span> SCOOP</div>
+                <div style="font-size:11.5px; font-weight:700; color:#566960; text-transform:uppercase; letter-spacing:0.6px;">Training • Nutrition • Supplements</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:15px; font-weight:800; color:#059669;">${d.diet} ${d.goal} Diet Plan</div>
+                <div style="font-size:12px; color:#4b5563; margin-top:2px;">Prepared for: <strong>${clientLabel}</strong> • Coach Soumya</div>
+              </div>
+            </div>
+
+            <!-- MEAL CARDS -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${d.meals.map(m => `
+                <div style="border:1px solid #d1fae5; background:rgba(236, 253, 245, 0.45); border-left:4px solid #059669; border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                  <div>
+                    <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#047857; margin-bottom:2px;">${m.slot}</div>
+                    <div style="font-size:13.5px; font-weight:600; color:#111827;">${m.food}</div>
+                  </div>
+                  <div style="text-align:right; white-space:nowrap; font-size:12px; font-weight:700; color:#374151;">
+                    <div>Calories: <span style="color:#059669;">${m.kcal} kcal</span></div>
+                    <div>Protein: <span style="color:#059669;">${m.pro}g</span></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- DAILY TOTAL FOOTER -->
+            <div style="margin-top:18px; background:#0a0d0c; color:#ffffff; border-radius:10px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:13px; font-weight:800; letter-spacing:0.5px; color:#34d399;">DAILY NUTRITION TOTAL</div>
+              <div style="font-size:13.5px; font-weight:700;">
+                Calories: ~${d.totKcal} kcal &nbsp;|&nbsp; Protein: ~${d.totPro}g &nbsp;|&nbsp; Carbs: ~${d.totCarb}g &nbsp;|&nbsp; Fats: ~${d.totFat}g
+              </div>
+            </div>
+          </div>
+        `;
+
+        const opt = {
+          margin: 0.25,
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+
+        if (mode === 'whatsapp' && navigator.share && navigator.canShare) {
+          try {
+            const pdfBlob = await html2pdf().set(opt).from(pdfContainer).outputPdf('blob');
+            const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: `${clientLabel} - Set & Scoop Diet Plan`,
+                text: `Hi ${clientLabel}, here is your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan PDF! 💪`
+              });
+              return;
+            }
+          } catch (e) {
+            // Fall back to standard download if share sheet is dismissed
+          }
+        }
+
+        await html2pdf().set(opt).from(pdfContainer).save();
+
+        if (mode === 'whatsapp') {
+          const matchedClient = state.clients.find(c => c.name === d.clientName);
+          const digits = matchedClient ? String(matchedClient.phone || '').replace(/\D/g, '') : '';
+          const waNum = digits.length === 10 ? '91' + digits : digits;
+          const msg = `Hi ${clientLabel}, I have prepared your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan (~${d.totKcal} kcal | ~${d.totPro}g Protein). Attaching your PDF chart now!`;
+          window.open(waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         }
       }
     </script>
