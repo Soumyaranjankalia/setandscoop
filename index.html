@@ -490,12 +490,10 @@
           </div>
 
           <div class="f-grid" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:10px;">
-            <div>
-              <label>For Client (Optional)</label>
-              <select id="dgClientSelect" onchange="recalcDietTotals()">
-                <option value="">General / Template</option>
-              </select>
-            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="dgAiNotes" placeholder="✨ AI Instructions (e.g. Odisha home food, no soya, paneer & dal, budget-friendly)..." style="flex:1; min-width:220px;">
+            <button type="button" class="btn-emerald" id="dgAiBtn" onclick="generateAiIndianDiet()">✨ Generate with AI</button>
+          </div>
             <div><label>Target Calories</label><input type="number" id="dgKcal" value="1500" step="50"></div>
             <div><label>Target Protein (g)</label><input type="number" id="dgPro" value="95" step="5"></div>
             <div>
@@ -2193,6 +2191,36 @@
         setTimeout(() => btn.innerText = '📋 Copy Text', 2000);
       }
 
+      async function generateAiIndianDiet() {
+        populateDietClientDropdown();
+        const kcal = Math.max(1100, Number(document.getElementById('dgKcal').value) || 1500);
+        const pro = Math.max(50, Number(document.getElementById('dgPro').value) || 95);
+        const diet = document.getElementById('dgDiet').value;
+        const goal = document.getElementById('dgGoal').value;
+        const notes = document.getElementById('dgAiNotes').value.trim();
+        const clientName = document.getElementById('dgClientSelect').value;
+
+        const btn = document.getElementById('dgAiBtn');
+        const origText = btn.innerText;
+        btn.disabled = true;
+        btn.innerText = '⏳ AI Building...';
+
+        try {
+          const meals = await callApi({
+            action: 'generateAiDiet',
+            params: { kcal, pro, diet, goal, notes }
+          });
+          currentDietPlan = { clientName, diet, goal, meals };
+          renderEditableDietList();
+          document.getElementById('dgPreviewWrap').classList.remove('hidden');
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerText = origText;
+        }
+      }
+      
       async function exportDietPdf(mode) {
         if (typeof html2pdf === 'undefined') {
           alert('PDF engine still loading—please try again in 2 seconds.');
