@@ -2238,12 +2238,16 @@
         const clientLabel = d.clientName || 'Client';
         const fileName = `SetAndScoop_${clientLabel.replace(/\s+/g, '_')}_DietPlan.pdf`;
 
+        // Attach temporarily to DOM so html2canvas measures & renders full height
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed; left:0; top:0; width:750px; z-index:-9999; pointer-events:none; background:#ffffff;';
+
         const pdfContainer = document.createElement('div');
-        pdfContainer.style.cssText = 'position:relative; width:750px; padding:34px 38px; background:#ffffff; color:#111815; font-family:Plus Jakarta Sans, Arial, sans-serif; overflow:hidden;';
+        pdfContainer.style.cssText = 'position:relative; width:750px; padding:34px 38px; background:#ffffff; color:#111815; font-family:Arial, Helvetica, sans-serif; overflow:hidden;';
 
         pdfContainer.innerHTML = `
           <!-- DIAGONAL BRAND WATERMARK -->
-          <div style="position:absolute; top:48%; left:50%; transform:translate(-50%, -50%) rotate(-34deg); font-size:74px; font-weight:800; letter-spacing:6px; color:rgba(5, 150, 105, 0.08); white-space:nowrap; pointer-events:none; user-select:none; z-index:0;">
+          <div style="position:absolute; top:48%; left:50%; transform:translate(-50%, -50%) rotate(-34deg); font-size:74px; font-weight:800; letter-spacing:6px; color:rgba(5, 150, 105, 0.09); white-space:nowrap; pointer-events:none; user-select:none; z-index:0;">
             SET &amp; SCOOP
           </div>
 
@@ -2263,7 +2267,7 @@
             <!-- MEAL CARDS -->
             <div style="display:flex; flex-direction:column; gap:10px;">
               ${d.meals.map(m => `
-                <div style="border:1px solid #d1fae5; background:rgba(236, 253, 245, 0.45); border-left:4px solid #059669; border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <div style="border:1px solid #d1fae5; background:#f2fbf7; border-left:4px solid #059669; border-radius:8px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
                   <div>
                     <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#047857; margin-bottom:2px;">${m.slot}</div>
                     <div style="font-size:13.5px; font-weight:600; color:#111827;">${m.food}</div>
@@ -2286,39 +2290,46 @@
           </div>
         `;
 
+        host.appendChild(pdfContainer);
+        document.body.appendChild(host);
+
         const opt = {
           margin: 0.25,
           filename: fileName,
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
+          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
           jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
         };
 
-        if (mode === 'whatsapp' && navigator.share && navigator.canShare) {
-          try {
-            const pdfBlob = await html2pdf().set(opt).from(pdfContainer).outputPdf('blob');
-            const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                files: [file],
-                title: `${clientLabel} - Set & Scoop Diet Plan`,
-                text: `Hi ${clientLabel}, here is your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan PDF! 💪`
-              });
-              return;
+        try {
+          if (mode === 'whatsapp' && navigator.share && navigator.canShare) {
+            try {
+              const pdfBlob = await html2pdf().set(opt).from(pdfContainer).outputPdf('blob');
+              const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: `${clientLabel} - Set & Scoop Diet Plan`,
+                  text: `Hi ${clientLabel}, here is your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan PDF! 💪`
+                });
+                return;
+              }
+            } catch (e) {
+              // Fall back to standard download if share sheet is dismissed
             }
-          } catch (e) {
-            // Fall back to standard download if share sheet is dismissed
           }
-        }
 
-        await html2pdf().set(opt).from(pdfContainer).save();
+          await html2pdf().set(opt).from(pdfContainer).save();
 
-        if (mode === 'whatsapp') {
-          const matchedClient = state.clients.find(c => c.name === d.clientName);
-          const digits = matchedClient ? String(matchedClient.phone || '').replace(/\D/g, '') : '';
-          const waNum = digits.length === 10 ? '91' + digits : digits;
-          const msg = `Hi ${clientLabel}, I have prepared your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan (~${d.totKcal} kcal | ~${d.totPro}g Protein). Attaching your PDF chart now!`;
-          window.open(waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+          if (mode === 'whatsapp') {
+            const matchedClient = state.clients.find(c => c.name === d.clientName);
+            const digits = matchedClient ? String(matchedClient.phone || '').replace(/\D/g, '') : '';
+            const waNum = digits.length === 10 ? '91' + digits : digits;
+            const msg = `Hi ${clientLabel}, I have prepared your personalized Set & Scoop ${d.diet} ${d.goal} Diet Plan (~${d.totKcal} kcal | ~${d.totPro}g Protein). Attaching your PDF chart now!`;
+            window.open(waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+          }
+        } finally {
+          document.body.removeChild(host);
         }
       }
     </script>
