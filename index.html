@@ -59,7 +59,7 @@
         background: var(--bg-app);
         color: var(--text-primary);
         min-height: 100vh;
-        padding-bottom: 100px;
+        padding-bottom: 105px;
         transition: background 0.2s, color 0.2s;
       }
 
@@ -123,28 +123,38 @@
       .b-tab .ico { font-size: 19px; line-height: 1; }
       .b-tab.active { color: var(--emerald); }
 
-      /* TOAST BAR (SESSION TAG + UNDO) */
+      /* PERSISTENT MULTI-TAG SESSION BAR (ABOVE DRAWERS) */
       .session-toast {
         position: fixed; left: 50%; transform: translateX(-50%);
         bottom: calc(74px + env(safe-area-inset-bottom));
-        z-index: 90; width: calc(100% - 28px); max-width: 520px;
-        background: var(--bg-elevated); border: 1px solid var(--emerald);
-        border-radius: 16px; padding: 12px 14px;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+        z-index: 200; width: calc(100% - 24px); max-width: 560px;
+        background: var(--bg-surface); border: 1.5px solid var(--emerald);
+        border-radius: 18px; padding: 14px;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
         animation: popUp 0.2s ease-out;
       }
       @media (min-width: 721px) { .session-toast { bottom: 24px; } }
       @keyframes popUp { from { transform: translate(-50%, 16px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-      .toast-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-      .toast-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+      .toast-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+      .toast-actions { display: flex; gap: 6px; align-items: center; }
+      .toast-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
       .t-tag {
-        background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary);
-        padding: 4px 10px; border-radius: 999px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+        background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-primary);
+        padding: 5px 11px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+        transition: 0.12s;
       }
       .t-tag.picked { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+      .custom-tag-row { display: flex; gap: 6px; }
+      .custom-tag-row input {
+        padding: 7px 11px; font-size: 13px; border-radius: 10px; background: var(--bg-elevated);
+      }
       .undo-btn {
         background: var(--red-dim); color: var(--red); border: 1px solid var(--red);
-        padding: 4px 11px; border-radius: 8px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+        padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      }
+      .done-btn {
+        background: var(--emerald); color: #fff; border: none;
+        padding: 6px 12px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
       }
 
       /* CONTAINER */
@@ -232,7 +242,7 @@
       }
       .drawer-panel {
         width: 100%; max-width: 540px; height: 100%; background: var(--bg-surface);
-        border-left: 1px solid var(--border); overflow-y: auto; padding: 22px 20px 44px;
+        border-left: 1px solid var(--border); overflow-y: auto; padding: 22px 20px 110px;
         animation: slideIn 0.22s ease-out;
       }
       @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -261,25 +271,16 @@
       input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
 
       /* MACRO CALC BOX */
-      .calc-card {
-        background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px;
-        padding: 14px; margin-bottom: 14px;
-      }
+      .calc-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
       .macro-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
       .m-pill { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 9px; padding: 7px 4px; }
       .m-pill strong { display: block; font-size: 14px; color: var(--emerald); }
       .m-pill small { font-size: 10px; color: var(--text-secondary); font-weight: 700; }
 
       /* SETTLEMENT TABLE */
-      .settle-card {
-        background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
-        padding: 16px; margin-bottom: 22px; overflow-x: auto;
-      }
+      .settle-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 22px; overflow-x: auto; }
       .settle-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
-      .settle-table th {
-        text-align: left; font-size: 11px; text-transform: uppercase; color: var(--text-secondary);
-        padding: 8px 10px; border-bottom: 1px solid var(--border);
-      }
+      .settle-table th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border); }
       .settle-table td { padding: 10px; border-bottom: 1px solid var(--border); }
       .settle-table tr:last-child td { border-bottom: none; }
 
@@ -326,18 +327,19 @@
       <button class="b-tab" id="bt-ledger" onclick="goTab('ledger')"><span class="ico">💰</span>Ledger</button>
     </nav>
 
-    <!-- FLOATING SESSION TOAST (TAG + UNDO) -->
+    <!-- PERSISTENT MULTI-SELECT WORKOUT TAGGER + UNDO BAR -->
     <div id="sessionToast" class="session-toast hidden">
       <div class="toast-top">
         <span id="toastTitle" style="font-size:13px; font-weight:800;">✅ Session Logged</span>
-        <button class="undo-btn" onclick="triggerUndoSession()">↩ Undo</button>
+        <div class="toast-actions">
+          <button class="undo-btn" onclick="triggerUndoSession()">↩ Undo</button>
+          <button class="done-btn" onclick="closeSessionToast()">Done ✓</button>
+        </div>
       </div>
-      <div class="toast-tags">
-        <button class="t-tag" onclick="tagLastSession('Push', this)">Push</button>
-        <button class="t-tag" onclick="tagLastSession('Pull', this)">Pull</button>
-        <button class="t-tag" onclick="tagLastSession('Legs', this)">Legs</button>
-        <button class="t-tag" onclick="tagLastSession('Full Body', this)">Full Body</button>
-        <button class="t-tag" onclick="tagLastSession('Cardio & Core', this)">Cardio/Core</button>
+      <div class="toast-tags" id="toastTagsContainer"></div>
+      <div class="custom-tag-row">
+        <input type="text" id="customTagInput" placeholder="Add custom tag (e.g. Deadlift PR, Rehab)..." onkeydown="if(event.key==='Enter') addCustomTag()">
+        <button class="icon-pill" style="height:34px;" onclick="addCustomTag()">+ Add</button>
       </div>
     </div>
 
@@ -480,7 +482,6 @@
           </div>
         </div>
 
-        <!-- GYM PT SETTLEMENT TABLE -->
         <div class="settle-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <div>
@@ -711,7 +712,11 @@
       let ledgerPeriod = 'MONTH';
       let activeClientRow = null;
       let lastSessionAction = null;
-      let toastTimer = null;
+
+      // Saved workout tags (default + user custom tags)
+      const DEFAULT_TAGS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Cardio', 'Full Body'];
+      let savedTagList = JSON.parse(localStorage.getItem('ss_workout_tags') || 'null') || [...DEFAULT_TAGS];
+      let selectedSessionTags = [];
 
       function getTodayStr() {
         const d = new Date();
@@ -766,7 +771,6 @@
         return Math.round((exp - today) / (1000 * 60 * 60 * 24));
       }
 
-      // Compute Client Pace: Compare % sessions done vs % validity days elapsed
       function getClientPace(c) {
         const remDays = calcDaysLeft(c.expiryDate);
         const totalDays = c.validityDays || 30;
@@ -780,7 +784,6 @@
         return { label: 'On Track', cls: 'b-muted', code: 'ON_TRACK' };
       }
 
-      // Load Data
       callApi({ action: 'getDashboard' })
         .then(data => {
           state = data;
@@ -1054,7 +1057,7 @@
         setTimeout(() => btn.innerText = '📋 Copy Settlement Report', 2000);
       }
 
-      // SESSION CHECK-IN + TOAST + UNDO
+      // MULTI-SELECT SESSION TAGGER + PERSISTENT TOAST + UNDO
       async function quickLogSession(rowIndex) {
         const c = state.clients.find(x => x.rowIndex === rowIndex);
         if (!c) return;
@@ -1068,32 +1071,74 @@
           notes: ''
         });
         lastSessionAction = { rowIndex, clientId: c.id, clientName: c.name };
+        selectedSessionTags = [];
         renderAll();
-        showSessionToast(`${c.name} (${c.sessionsDone}/${c.totalSessions})`);
+        openSessionToast(`${c.name} (${c.sessionsDone}/${c.totalSessions})`);
 
         const fresh = await callApi({ action: 'logSession', rowIndex, note: '' });
         state = fresh;
         renderAll();
       }
 
-      function showSessionToast(label) {
-        const toast = document.getElementById('sessionToast');
-        document.getElementById('toastTitle').innerText = `✅ Logged: ${label} — Tag workout:`;
-        document.querySelectorAll('.t-tag').forEach(b => b.classList.remove('picked'));
-        toast.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('hidden'), 6000);
+      function renderToastPills() {
+        const box = document.getElementById('toastTagsContainer');
+        box.innerHTML = savedTagList.map(tag => {
+          const active = selectedSessionTags.includes(tag) ? 'picked' : '';
+          const safe = tag.replace(/'/g, "\\'");
+          return `<button class="t-tag ${active}" onclick="toggleSessionTag('${safe}')">${tag}</button>`;
+        }).join('');
       }
 
-      async function tagLastSession(tag, btnEl) {
+      function openSessionToast(label) {
+        document.getElementById('toastTitle').innerText = `✅ ${label} — Select tags:`;
+        document.getElementById('customTagInput').value = '';
+        renderToastPills();
+        document.getElementById('sessionToast').classList.remove('hidden');
+      }
+
+      function closeSessionToast() {
+        document.getElementById('sessionToast').classList.add('hidden');
+      }
+
+      async function toggleSessionTag(tag) {
         if (!lastSessionAction) return;
-        document.querySelectorAll('.t-tag').forEach(b => b.classList.remove('picked'));
-        btnEl.classList.add('picked');
+        const idx = selectedSessionTags.indexOf(tag);
+        if (idx > -1) selectedSessionTags.splice(idx, 1);
+        else selectedSessionTags.push(tag);
+
+        renderToastPills();
+        await syncSelectedTagsToSheet();
+      }
+
+      async function addCustomTag() {
+        const inp = document.getElementById('customTagInput');
+        const val = inp.value.trim();
+        if (!val || !lastSessionAction) return;
+
+        if (!savedTagList.includes(val)) {
+          savedTagList.push(val);
+          localStorage.setItem('ss_workout_tags', JSON.stringify(savedTagList));
+        }
+        if (!selectedSessionTags.includes(val)) {
+          selectedSessionTags.push(val);
+        }
+        inp.value = '';
+        renderToastPills();
+        await syncSelectedTagsToSheet();
+      }
+
+      async function syncSelectedTagsToSheet() {
+        if (!lastSessionAction) return;
+        const combinedNote = selectedSessionTags.join(' + ');
         if (state.logs.length > 0 && state.logs[0].clientId === lastSessionAction.clientId) {
-          state.logs[0].notes = tag;
+          state.logs[0].notes = combinedNote;
           renderAll();
         }
-        state = await callApi({ action: 'updateLastLogNote', clientId: lastSessionAction.clientId, note: tag });
+        state = await callApi({
+          action: 'updateLastLogNote',
+          clientId: lastSessionAction.clientId,
+          note: combinedNote
+        });
         renderAll();
       }
 
@@ -1101,7 +1146,9 @@
         if (!lastSessionAction) return;
         const { rowIndex, clientId } = lastSessionAction;
         lastSessionAction = null;
-        document.getElementById('sessionToast').classList.add('hidden');
+        selectedSessionTags = [];
+        closeSessionToast();
+
         const c = state.clients.find(x => x.rowIndex === rowIndex);
         if (c && c.sessionsDone > 0) c.sessionsDone -= 1;
         if (state.logs.length > 0 && state.logs[0].clientId === clientId) state.logs.shift();
@@ -1232,7 +1279,6 @@
 
         document.getElementById('drMarkPaidBtn').classList.toggle('hidden', c.feeStatus === 'Paid');
 
-        // Pre-fill macro calc weight from latest check-in if available
         const latestCi = state.checkIns.find(x => x.clientId === c.id);
         if (latestCi && latestCi.weight) document.getElementById('mcWeight').value = latestCi.weight;
         runMacroCalc();
